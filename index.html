@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernseite Biologie: Auge und Ohr</title>
+<style>
+:root{
+  --c:#0f766e; --bg:#f6f7f9; --text:#1f2933; --muted:#52606d; --line:#d9dee5;
+}
+*{box-sizing:border-box}
+html{font-size:17px}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+header.top{background:#fff;border-bottom:1px solid var(--line);padding:14px 18px 10px}
+header.top h1{margin:0;font-size:1.35rem}
+header.top p{margin:4px 0 0;color:var(--muted);font-size:.92rem}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:8px;font-size:.85rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid #0002}
+nav.main{display:flex;flex-wrap:wrap;gap:6px;padding:12px 14px 0;background:#fff;border-bottom:1px solid var(--line)}
+nav.main button{flex:1 1 150px;max-width:230px;border:2px solid var(--tc);background:#fff;color:var(--tc);font:inherit;font-size:.92rem;font-weight:600;padding:8px 10px;border-radius:10px 10px 0 0;border-bottom:none;cursor:pointer;text-align:left;line-height:1.25}
+nav.main button small{display:block;font-weight:400;font-size:.75rem;opacity:.85}
+nav.main button[aria-selected="true"]{background:var(--tc);color:#fff}
+nav.main button:focus-visible,nav.subnav button:focus-visible{outline:3px solid #111;outline-offset:2px}
+main{max-width:980px;margin:0 auto;padding:16px 12px 60px}
+.topic{display:none;border:2px solid var(--c);border-radius:14px;background:#fff;overflow:hidden}
+.topic.active{display:block}
+.topic-head{background:var(--c);color:#fff;padding:12px 18px}
+.topic-head h2{margin:0;font-size:1.3rem}
+.topic-head .tsrc{font-size:.85rem;opacity:.92}
+nav.subnav{position:relative;display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:var(--cl);border-bottom:1px solid var(--line);scrollbar-width:thin}
+nav.subnav button{flex:0 0 auto;border:1.5px solid var(--c);background:#fff;color:var(--c);font:inherit;font-size:.9rem;padding:6px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+nav.subnav button[aria-selected="true"]{background:var(--c);color:#fff;font-weight:600}
+.sub{display:none;padding:6px 22px 22px;background:linear-gradient(var(--cl),#fff 120px)}
+.sub.active{display:block}
+.sub h3{color:var(--c);font-size:1.18rem;margin:18px 0 6px}
+.sub h4{font-size:1.02rem;margin:16px 0 4px}
+.sub p{margin:8px 0}
+.sub ul,.sub ol{padding-left:1.3em;margin:8px 0}
+.sub li{margin:3px 0}
+.src{display:inline-block;font-size:.74rem;font-weight:600;color:var(--c);background:var(--cl);border:1px solid var(--c);border-radius:6px;padding:0 6px;margin-left:4px;white-space:nowrap;vertical-align:1px}
+.zusatz{background:#eceef1;border:1px dashed #8a949e;border-left:6px solid #8a949e;border-radius:8px;padding:10px 14px;margin:14px 0;color:#333}
+.zusatz>.zl{font-weight:700;font-size:.85rem;color:#4b5563;margin-bottom:4px}
+.diff{background:#fff7e6;border:1px solid #e0a43a;border-left:6px solid #e0a43a;border-radius:8px;padding:10px 14px;margin:14px 0}
+.diff>.dl{font-weight:700;font-size:.85rem;color:#8a5300;margin-bottom:4px}
+.hint{background:#eef6ff;border-left:6px solid #5b8fd6;border-radius:8px;padding:10px 14px;margin:14px 0}
+.hint>.hl{font-weight:700;font-size:.85rem;color:#2c5aa0;margin-bottom:4px}
+.versuch{background:#f0faf3;border:1px solid #7cc492;border-left:6px solid #3f9e5c;border-radius:8px;padding:10px 14px;margin:14px 0}
+.versuch>.vl{font-weight:700;font-size:.85rem;color:#256b3b;margin-bottom:4px}
+.merke{border:2px solid var(--c);border-radius:10px;padding:10px 14px;margin:14px 0;background:#fff}
+.merke>.ml{font-weight:700;color:var(--c);font-size:.9rem;margin-bottom:2px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.95rem}
+.tw{overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--cl);color:#111}
+dl.terms{margin:10px 0}
+dl.terms dt{font-weight:700;margin-top:12px;color:var(--c)}
+dl.terms dd{margin:2px 0 0 0;padding-left:12px;border-left:3px solid var(--cl)}
+details.qa{border:1px solid var(--line);border-radius:10px;margin:10px 0;background:#fff}
+details.qa summary{cursor:pointer;padding:10px 14px;font-weight:600;list-style:none}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary::before{content:"❓ ";}
+details.qa summary::after{content:"Antwort zeigen ▾";float:right;font-weight:400;font-size:.8rem;color:var(--c);margin-left:8px}
+details.qa[open] summary::after{content:"verbergen ▴"}
+details.qa .ans{padding:4px 14px 12px;border-top:1px dashed var(--line);background:var(--cl);border-radius:0 0 10px 10px}
+.qa-tools{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.btn{border:1.5px solid var(--c);background:#fff;color:var(--c);font:inherit;font-size:.88rem;padding:5px 12px;border-radius:8px;cursor:pointer}
+.btn:hover{background:var(--cl)}
+.btn.on{background:var(--c);color:#fff}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:26px;padding-top:12px;border-top:1px solid var(--line)}
+.pager .btn{max-width:48%}
+figure.schema{margin:14px 0;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;text-align:center}
+figure.schema figcaption{font-size:.82rem;color:var(--muted);margin-top:6px}
+svg{max-width:100%;height:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.flow{display:flex;flex-direction:column;gap:0;margin:12px 0}
+.flow .st{border:1.5px solid var(--c);border-radius:10px;padding:8px 12px;background:#fff}
+.flow .st b{color:var(--c)}
+.flow .ar{text-align:center;color:var(--c);font-size:1.2rem;line-height:1.3}
+.extras h4{border-bottom:1px solid var(--line);padding-bottom:3px}
+.extras li{margin:6px 0}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;border-radius:5px;padding:0 6px;margin-right:4px;color:#fff;background:#6b7280;vertical-align:1px}
+.tag.abb{background:#2563eb}.tag.rand{background:#7c3aed}.tag.auf{background:#0d9488}.tag.vs{background:#3f9e5c}.tag.wis{background:#b45309}
+/* Augen-Schema */
+.eyewrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
+.partlist{display:flex;flex-wrap:wrap;gap:6px}
+.partlist button{border:1.5px solid var(--c);background:#fff;color:var(--c);font:inherit;font-size:.85rem;padding:4px 9px;border-radius:8px;cursor:pointer}
+.partlist button.on{background:var(--c);color:#fff}
+.partinfo{margin-top:10px;min-height:120px;border:2px solid var(--c);border-radius:10px;padding:10px 12px;background:var(--cl)}
+#eyeSvg .p{cursor:pointer;transition:opacity .2s}
+#eyeSvg.sel .p{opacity:.35}
+#eyeSvg.sel .p.hl{opacity:1;filter:drop-shadow(0 0 3px #000)}
+/* Farbmischung */
+.mix{position:relative;width:230px;height:210px;margin:10px auto;background:#111;border-radius:12px;overflow:hidden}
+.mix div{position:absolute;width:110px;height:110px;border-radius:50%;mix-blend-mode:screen;transition:opacity .2s}
+.mix .r{background:#f00;left:35px;top:25px}.mix .g{background:#0f0;left:85px;top:25px}.mix .b{background:#00f;left:60px;top:72px}
+.mix div.off{opacity:0}
+/* Blinder Fleck */
+.bf{display:flex;justify-content:center;align-items:center;gap:0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:30px 10px;font-size:2rem}
+.bf span{display:inline-block;width:11cm;max-width:70vw;}
+@media (max-width:720px){
+  html{font-size:16px}
+  .sub{padding:4px 14px 18px}
+  .two,.eyewrap{grid-template-columns:1fr}
+  nav.main button{flex:1 1 44%;max-width:none;border-radius:10px;border-bottom:2px solid var(--tc)}
+  nav.main{padding-bottom:10px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Biologie 7. Klasse: Das Auge und das Ohr</h1>
+  <p>Interaktive Lernseite aus deinen Unterlagen: Buch S. 37–47 (Kap. 7.1–7.3), PPT „1.10 Auge“ (= <b>PPT Auge</b>), PPT „1.11 Das Ohr“ (= <b>PPT Ohr</b>).</p>
+  <div class="legend">
+    <span><span class="src" style="--c:#334155;--cl:#eef1f4;margin:0">Buch S. 40</span> Quelle der Info</span>
+    <span><span class="sw" style="background:#eceef1;border-style:dashed"></span> 💡 Zusatz = nicht aus den Unterlagen (nicht prüfungsrelevant)</span>
+    <span><span class="sw" style="background:#fff7e6;border-color:#e0a43a"></span> ⚖️ Buch und PPT sagen etwas Unterschiedliches</span>
+    <span><span class="sw" style="background:#f0faf3;border-color:#3f9e5c"></span> 🔬 Versuch aus dem Buch</span>
+  </div>
+</header>
+<nav class="main" id="mainNav" aria-label="Themen"></nav>
+<main id="content">
+<!-- ================= THEMA 1: AUGENTYPEN ================= -->
+<section class="topic" data-title="Augentypen" data-group="Auge" data-icon="👁️" data-color="#0f766e" data-src="Buch S. 37–39">
+
+<div class="sub" data-title="Überblick">
+<h3>Worum geht es?</h3>
+<p>Viele Tiere haben erstaunliche Sehleistungen: <b>Falken</b> entdecken Libellen aus <b>800 m</b> Entfernung, <b>Hasen</b> haben einen <b>360°-Rundumblick</b> und <b>Fliegen</b> verarbeiten bis zu <b>300 Bilder pro Sekunde</b>. <span class="src">Buch S. 37</span></p>
+<p>Strukturen, die Licht wahrnehmen, gibt es schon bei <b>Einzellern</b>. Im Laufe der <b>Evolution</b> sind viele unterschiedliche <b>Augentypen</b> entstanden, die es heute noch <b>nebeneinander</b> gibt. <span class="src">Buch S. 37</span></p>
+<p>Man unterscheidet im Wesentlichen <b>vier Augentypen</b>: <span class="src">Buch S. 37</span></p>
+<ol>
+  <li><b>Flach- und Pigmentbecheraugen</b></li>
+  <li><b>Gruben- und Blasenaugen</b></li>
+  <li><b>Linsenaugen</b></li>
+  <li><b>Komplexaugen</b> (Facettenaugen)</li>
+</ol>
+<p>Der Ursprung aller Augen sind <b>einfache Lichtsinneszellen</b>.</p>
+<div class="merke"><div class="ml">Roter Faden</div>Von Typ zu Typ wird das Sehen besser: erst nur hell/dunkel, dann auch die <b>Richtung</b> des Lichts, dann <b>scharfe Bilder</b>. <span class="src">Buch S. 37–38</span></div>
+</div>
+
+<div class="sub" data-title="Lichtsinneszellen & Flachauge">
+<h3>Einfache Lichtsinneszellen – der Ursprung der Augen</h3>
+<p><b>Einfache Lichtsinneszellen</b> sind der evolutive Ursprung der Augen. Man findet sie heute noch z. B. beim <b>Regenwurm</b> und bei manchen <b>Muscheln</b>. Sie ermöglichen, <b>unterschiedliche Helligkeiten</b> wahrzunehmen. <span class="src">Buch S. 37</span></p>
+
+<h3>Flachauge (Ocellus)</h3>
+<p>Im Laufe der Evolution kam es zu einer <b>Anhäufung mehrerer Lichtsinneszellen</b> und damit zu einer besseren Sehleistung. So ein Gebilde heißt <b>Ocellus (Flachauge)</b>. <span class="src">Buch S. 38</span></p>
+<p>Vorkommen: bei manchen <b>Quallen, Seesternen, Seeigeln</b>, bei <b>Weichtieren</b> und <b>Plattwürmern</b>. <span class="src">Buch S. 38</span></p>
+
+<h3>Pigmentbecherauge (Pigmentbecherocelle)</h3>
+<ul>
+  <li>Der Sehfleck ist zusätzlich von einer <b>lichtabsorbierenden Pigmentzellschicht</b> umgeben.</li>
+  <li>Die Sinneszellen sind <b>becherförmig eingesenkt</b>.</li>
+  <li>Folge: Licht kann nur durch eine <b>Öffnung von oben</b> einfallen. Das <b>Sehfeld wird kleiner</b>.</li>
+  <li>Vorteil: Licht kommt nur aus einer bestimmten Richtung, es werden immer nur <b>einige</b> Sinneszellen gereizt. Das nennt man <b>Richtungssehen</b>. Es verbessert die <b>Orientierung</b>. <span class="src">Buch S. 38</span></li>
+</ul>
+<div class="zusatz"><div class="zl">💡 Zusatz (nicht aus den Unterlagen)</div>
+Stell dir vor, du schaust durch eine Klopapierrolle. Du siehst weniger von der Umgebung, aber du weißt viel genauer, <b>woher</b> das Licht kommt. Genau das leistet der „Becher“ aus Pigmentzellen.</div>
+</div>
+
+<div class="sub" data-title="Gruben- & Blasenauge">
+<h3>Grubenauge</h3>
+<p>Beim Grubenauge sind die Lichtsinneszellen <b>noch tiefer eingesenkt</b>. <span class="src">Buch S. 38</span></p>
+<ul>
+  <li>Vorkommen: <b>Muscheln</b>, verschiedene <b>Würmer</b>, <b>Schnecken</b> (z. B. Napfschnecken) und <b>primitive Tintenfischarten</b>.</li>
+  <li>Manche Tiere haben <b>mehrere Grubenaugen</b>, die in <b>unterschiedliche Richtungen</b> zeigen. So können sie sich besser orientieren.</li>
+  <li>Möglich sind <b>Hell-Dunkel-Wahrnehmung</b> und <b>Richtungssehen</b>.</li>
+  <li><b>Nicht möglich:</b> <b>Formen</b> wahrnehmen. <span class="src">Buch S. 38</span></li>
+</ul>
+<h3>Blasenauge</h3>
+<p>Ist die Grube <b>noch tiefer eingesenkt</b> und die <b>Öffnung gleichzeitig enger</b>, spricht man von einem <b>Blasenauge</b>. Beispiel: <b>Seeohren</b>, eine marine Schneckenart. <span class="src">Buch S. 38</span></p>
+<p>In der Abbildung im Buch ist das Blasenauge innen mit <b>Schleim</b> gefüllt. <span class="src">Buch S. 37, Abb. 54c</span></p>
+</div>
+
+<div class="sub" data-title="Linsenauge">
+<h3>Das Linsenauge</h3>
+<p>Ziel dieser Entwicklung: nicht nur Richtungssehen, sondern auch eine bessere <b>Abbildungsqualität</b>. Dafür ist vor allem ein wirkungsvoller <b>optischer Apparat</b> wichtig. <span class="src">Buch S. 38</span></p>
+<ul>
+  <li>Die <b>Linse</b> liegt <b>hinter der Sehöffnung</b>, <b>bricht das Licht</b> und ermöglicht eine <b>scharfe Abbildung</b>.</li>
+  <li>Die Sehöffnung ist mit einer <b>lichtdurchlässigen Haut</b> bedeckt.</li>
+  <li>Je <b>größer die Sehöffnung</b>, desto <b>mehr Licht</b> fällt ein und desto <b>lichtintensiver</b> ist das Bild. <span class="src">Buch S. 38</span></li>
+</ul>
+<div class="merke"><div class="ml">Merke</div>Linsenaugen haben sich bei <b>drei Tiergruppen unabhängig voneinander</b> entwickelt:
+<ul><li><b>Tintenfische</b> (z. B. Kraken, Sepien, Kalmare)</li><li><b>Würfelquallen</b></li><li><b>Wirbeltiere</b> wie der Mensch</li></ul><span class="src">Buch S. 38</span></div>
+<p>Das menschliche Linsenauge ist Thema im nächsten Haupttab „Aufbau des Auges“.</p>
+</div>
+
+<div class="sub" data-title="Komplexauge">
+<h3>Das Komplexauge (Facettenauge)</h3>
+<p><b>Insekten</b> haben <b>zusammengesetzte Augen (Komplexaugen)</b>. Sie bestehen aus sehr vielen <b>keilförmigen Einzelaugen</b>, den <b>Ommatidien</b>. <span class="src">Buch S. 38</span></p>
+<ul>
+  <li>Jedes Einzelauge bildet nur einen <b>Teil der Umgebung</b> ab.</li>
+  <li>Erst im <b>Gehirn</b> werden die Ausschnitte zu einem <b>Mosaikbild</b> zusammengesetzt. <span class="src">Buch S. 38</span></li>
+</ul>
+<h4>Bau eines Ommatidiums</h4>
+<ul>
+  <li>Lichtbrechender Apparat: <b>Linse</b> und darunter <b>Kristallkegel</b></li>
+  <li>darunter lang gestreckte <b>Lichtsinneszellen</b>, bei Insekten meist <b>acht</b> pro Einzelauge <span class="src">Buch S. 39</span></li>
+  <li>In der Abbildung außerdem: <b>Pigmentzellen</b>, <b>Sehstab</b>, <b>Axonbündel zum Gehirn</b> <span class="src">Buch S. 38, Abb. 59b</span></li>
+</ul>
+<div class="tw"><table>
+<tr><th>Vorteile</th><th>Nachteil</th></tr>
+<tr><td>großes <b>Sehfeld</b><br>sehr gutes <b>zeitliches Auflösungsvermögen</b>, bei schnell fliegenden Insekten (z. B. <b>Libellen</b>) über <b>300 Bilder/s</b></td>
+<td>Die <b>Sehschärfe</b> hängt direkt von der <b>Zahl der Einzelaugen</b> ab: Libellen (ca. <b>30 000</b> Einzelaugen) sehen schärfer als Stubenfliegen (ca. <b>4 000</b>).</td></tr>
+</table></div>
+<span class="src">Buch S. 39</span>
+</div>
+
+<div class="sub" data-title="Vergleich">
+<h3>Die Augentypen im Vergleich</h3>
+<p>Diese Tabelle fasst die Angaben aus dem Buch zusammen (passt zur Buch-Aufgabe „Vor- und Nachteile der Augentypen“). <span class="src">Buch S. 37–39</span></p>
+<div class="tw"><table>
+<tr><th>Augentyp</th><th>Beispiele</th><th>Was ist möglich?</th><th>Grenze / Nachteil</th></tr>
+<tr><td><b>Einfache Lichtsinneszellen</b></td><td>Regenwurm, manche Muscheln</td><td>Helligkeiten unterscheiden</td><td>keine Richtung, keine Bilder</td></tr>
+<tr><td><b>Flachauge</b> (Ocellus)</td><td>Quallen, Seesterne, Seeigel, Weichtiere, Plattwürmer</td><td>bessere Sehleistung durch viele Lichtsinneszellen</td><td>–</td></tr>
+<tr><td><b>Pigmentbecherauge</b></td><td>–</td><td><b>Richtungssehen</b>, bessere Orientierung</td><td>kleineres Sehfeld</td></tr>
+<tr><td><b>Grubenauge</b></td><td>Muscheln, Würmer, Schnecken (Napfschnecke), primitive Tintenfische</td><td>Hell-Dunkel und Richtungssehen</td><td><b>keine Formen</b></td></tr>
+<tr><td><b>Blasenauge</b></td><td>Seeohr (Meeresschnecke)</td><td>Grube tiefer, Öffnung enger</td><td>–</td></tr>
+<tr><td><b>Linsenauge</b></td><td>Tintenfische, Würfelquallen, Wirbeltiere</td><td><b>scharfe Abbildung</b>; große Öffnung = lichtintensives Bild</td><td>–</td></tr>
+<tr><td><b>Komplexauge</b></td><td>Insekten (Libelle, Stubenfliege)</td><td>großes Sehfeld, sehr hohe zeitliche Auflösung</td><td>Sehschärfe hängt von der Zahl der Einzelaugen ab</td></tr>
+</table></div>
+<p style="font-size:.9rem;color:#52606d">„–“ heißt: Dazu steht in den Unterlagen nichts.</p>
+</div>
+
+<div class="sub" data-title="Fachbegriffe">
+<h3>Fachbegriffe</h3>
+<dl class="terms">
+<dt>Augentypen</dt><dd>Unterschiedliche Bauformen von Augen, die in der Evolution entstanden sind und heute nebeneinander vorkommen. <span class="src">Buch S. 37</span></dd>
+<dt>Ocellus (Flachauge)</dt><dd>Anhäufung mehrerer Lichtsinneszellen. <span class="src">Buch S. 38</span></dd>
+<dt>Pigmentbecherocelle (Pigmentbecherauge)</dt><dd>Flachauge mit lichtabsorbierender Pigmentzellschicht; Sinneszellen becherförmig eingesenkt. <span class="src">Buch S. 38</span></dd>
+<dt>Richtungssehen</dt><dd>Licht fällt nur aus einer bestimmten Richtung ein, daher werden nur einige Sinneszellen gereizt. <span class="src">Buch S. 38</span></dd>
+<dt>Grubenauge</dt><dd>Lichtsinneszellen tiefer eingesenkt; Hell-Dunkel und Richtungssehen, aber keine Formen. <span class="src">Buch S. 38</span></dd>
+<dt>Blasenauge</dt><dd>Grube noch tiefer eingesenkt, Öffnung enger (z. B. Seeohr). <span class="src">Buch S. 38</span></dd>
+<dt>Linsenauge</dt><dd>Auge mit Linse hinter der Sehöffnung, die das Licht bricht und eine scharfe Abbildung ermöglicht. <span class="src">Buch S. 38</span></dd>
+<dt>Abbildungsqualität</dt><dd>Wie gut (scharf) die Umgebung abgebildet wird; wird durch das Linsenauge verbessert. <span class="src">Buch S. 38</span></dd>
+<dt>Komplexauge (Facettenauge)</dt><dd>Zusammengesetztes Auge der Insekten aus vielen keilförmigen Einzelaugen. <span class="src">Buch S. 38</span></dd>
+<dt>Ommatidium (Einzelauge)</dt><dd>Baueinheit des Komplexauges: Linse, Kristallkegel, Lichtsinneszellen. <span class="src">Buch S. 38–39</span></dd>
+<dt>Mosaikbild</dt><dd>Gesamtbild, das im Gehirn aus den Ausschnitten der Einzelaugen entsteht. <span class="src">Buch S. 38</span></dd>
+</dl>
+</div>
+
+<div class="sub" data-title="Zusammenfassung">
+<h3>Das Wichtigste</h3>
+<ul>
+<li>Ursprung der Augen: <b>einfache Lichtsinneszellen</b> (z. B. Regenwurm), nur Helligkeiten.</li>
+<li><b>Flachauge</b>: viele Lichtsinneszellen auf einem Fleck.</li>
+<li><b>Pigmentbecherauge</b>: Pigmentschicht + eingesenkte Zellen ⇒ <b>Richtungssehen</b>, aber kleineres Sehfeld.</li>
+<li><b>Grubenauge</b>: noch tiefer; Hell-Dunkel + Richtung, <b>keine Formen</b>. <b>Blasenauge</b>: noch tiefer, engere Öffnung.</li>
+<li><b>Linsenauge</b>: Linse bricht Licht ⇒ <b>scharfes Bild</b>; 3× unabhängig entstanden (Tintenfische, Würfelquallen, Wirbeltiere).</li>
+<li><b>Komplexauge</b> (Insekten): viele <b>Ommatidien</b> ⇒ Mosaikbild; großes Sehfeld, &gt; 300 Bilder/s; Schärfe hängt von der Zahl der Einzelaugen ab.</li>
+</ul>
+</div>
+
+<div class="sub" data-title="Wiederholung">
+<h3>Teste dich selbst</h3>
+<details class="qa"><summary>Welche vier Augentypen unterscheidet man im Wesentlichen?</summary><div class="ans">Flach- und Pigmentbecheraugen, Gruben- und Blasenaugen, Linsenaugen, Komplexaugen. <span class="src">Buch S. 37</span></div></details>
+<details class="qa"><summary>Was können einfache Lichtsinneszellen leisten? Nenne ein Beispiel-Lebewesen.</summary><div class="ans">Sie ermöglichen, unterschiedliche Helligkeiten wahrzunehmen. Beispiele: Regenwurm, manche Muscheln. <span class="src">Buch S. 37</span></div></details>
+<details class="qa"><summary>Was unterscheidet ein Pigmentbecherauge von einem Flachauge, und welchen Vorteil bringt das?</summary><div class="ans">Der Sehfleck ist von einer lichtabsorbierenden Pigmentzellschicht umgeben und die Sinneszellen sind becherförmig eingesenkt. Licht fällt nur durch eine Öffnung von oben ein, daher werden nur einige Sinneszellen gereizt: <b>Richtungssehen</b> und bessere Orientierung (aber kleineres Sehfeld). <span class="src">Buch S. 38</span></div></details>
+<details class="qa"><summary>Was kann ein Grubenauge, und was kann es nicht?</summary><div class="ans">Hell-Dunkel-Wahrnehmung und Richtungssehen sind möglich, Formen können nicht wahrgenommen werden. <span class="src">Buch S. 38</span></div></details>
+<details class="qa"><summary>Wann spricht man von einem Blasenauge? Nenne ein Beispiel.</summary><div class="ans">Wenn die Grube noch tiefer eingesenkt und die Öffnung gleichzeitig enger ist. Beispiel: Seeohren (marine Schneckenart). <span class="src">Buch S. 38</span></div></details>
+<details class="qa"><summary>Welche Aufgabe hat die Linse im Linsenauge? Welche Tiergruppen haben Linsenaugen?</summary><div class="ans">Sie bricht das Licht und ermöglicht eine scharfe Abbildung. Tintenfische (Kraken, Sepien, Kalmare), Würfelquallen und Wirbeltiere; die Linsenaugen sind unabhängig voneinander entstanden. <span class="src">Buch S. 38</span></div></details>
+<details class="qa"><summary>Warum sehen Libellen schärfer als Stubenfliegen?</summary><div class="ans">Beim Komplexauge hängt die Sehschärfe von der Zahl der Einzelaugen ab. Libellen haben ca. 30 000, Stubenfliegen nur ca. 4 000 Einzelaugen. <span class="src">Buch S. 39</span></div></details>
+<details class="qa"><summary>Wie entsteht beim Komplexauge ein Bild?</summary><div class="ans">Jedes Einzelauge (Ommatidium) bildet nur einen Teil der Umgebung ab. Erst im Gehirn entsteht aus den Ausschnitten ein Mosaikbild der gesamten Umgebung. <span class="src">Buch S. 38</span></div></details>
+<details class="qa"><summary>Nenne Vor- und Nachteile des Komplexauges.</summary><div class="ans">Vorteile: großes Sehfeld, sehr gutes zeitliches Auflösungsvermögen (Libellen über 300 Bilder/s). Nachteil: Sehschärfe hängt direkt von der Zahl der Einzelaugen ab. <span class="src">Buch S. 39</span></div></details>
+</div>
+
+<div class="sub extras" data-title="Bilder & Randspalte (Buch)">
+<h3>Was sonst noch auf den Buchseiten steht</h3>
+<p>Hier sind die Abbildungen, Randinfos und Aufgaben aus dem Buch kurz aufgelistet.</p>
+<h4>Buch S. 37</h4>
+<ul>
+<li><span class="tag abb">Abb. 54</span> Die Entwicklung des Auges: a) Flachauge einer Qualle, b) Grubenauge einer Napfschnecke, c) Blasenauge einer Seeohrschnecke (mit Schleim gefüllt), d) Linsenauge eines Tintenfisches. Beschriftet sind Lichtsinneszellen, Pigmentzellen, Sehnerv und Linse. Unter jedem Auge ist ein grau-schwarz schattiertes Kreissegment eingezeichnet, über jedem ein schwarz-weißes Streifenmuster.</li>
+<li><span class="tag abb">Abb. 55</span> Ein Regenwurm.</li>
+<li><span class="tag auf">Aufgabe</span> Leite aus Abb. 54a–d die Bedeutung der grau-schwarz schattierten Kreissegmente hinter den Augen ab.</li>
+<li><span class="tag vs">Versuch</span> „Regenwürmer reagieren auf UV-Licht besonders empfindlich; es löst einen Fluchtreflex aus.“ Plane einen Versuch, der diese Aussage überprüft, führe ihn durch und vergleiche mit deinen Erwartungen.</li>
+</ul>
+<h4>Buch S. 38</h4>
+<ul>
+<li><span class="tag abb">Abb. 56</span> Diademseeigel: Mit seinen Flachaugen kann er sich gegen Fressfeinde mit raschen Bewegungen wehren.</li>
+<li><span class="tag abb">Abb. 57</span> Napfschnecken besitzen z. B. Grubenaugen.</li>
+<li><span class="tag abb">Abb. 58</span> Linsenauge eines Tintenfischs.</li>
+<li><span class="tag abb">Abb. 59</span> Komplexauge: a) Insekt mit Facettenaugen aus vielen Ommatidien; b) Längsschnitt durch ein Ommatidium (Linse, Kristallkegel, Pigmentzellen, Sehstab, Lichtsinneszelle, Axonbündel zum Gehirn).</li>
+<li><span class="tag wis">Wissen</span> Das größte Linsenauge der Welt haben Riesentintenfische. Ein bei Neufundland gefundenes Exemplar hatte ein Linsenauge mit etwa <b>38 cm</b> Durchmesser.</li>
+</ul>
+<h4>Buch S. 39 (oben)</h4>
+<ul>
+<li><span class="tag auf">Aufgabe</span> Fasse die Vor- und Nachteile der verschiedenen Augentypen für das Sehen zusammen. Dazu passt der Unter-Tab „Vergleich“.</li>
+</ul>
+</div>
+</section>
+
+<!-- ================= THEMA 2: AUFBAU DES AUGES ================= -->
+<section class="topic" data-title="Aufbau des Auges" data-group="Auge" data-icon="👁️" data-color="#1d4ed8" data-src="Buch S. 39 · PPT Auge, Folie 1–3">
+
+<div class="sub" data-title="Überblick">
+<h3>Worum geht es?</h3>
+<p>Der Mensch hat zwei <b>Linsenaugen</b>. Sie liegen gut geschützt in den <b>knöchernen Augenhöhlen</b> des Schädels. <span class="src">Buch S. 39</span></p>
+<p>Die Wand des Augapfels besteht aus <b>drei Schichten</b>: außen die <b>harte Augenhaut</b>, darunter die <b>Aderhaut</b> und innen die <b>Netzhaut</b>. Im Inneren liegen <b>Linse</b>, <b>Kammerwasser</b> und <b>Glaskörper</b>. <span class="src">Buch S. 39</span></p>
+<p>Die Netzhaut enthält die Sinneszellen. Sie werden durch Licht gereizt und erzeugen elektrische Impulse, die über den <b>Sehnerv</b> ins Gehirn gehen. <span class="src">Buch S. 39</span></p>
+<p>Im Unter-Tab <b>„Bauteile“</b> kannst du jedes Teil anklicken.</p>
+</div>
+
+<div class="sub" data-title="Schutz des Auges">
+<h3>Schutzeinrichtungen</h3>
+<div class="tw"><table>
+<tr><th>Schutzeinrichtung</th><th>Aufgabe</th></tr>
+<tr><td><b>knöcherne Augenhöhle</b></td><td>Die Augen liegen in den knöchernen Augenhöhlen des Schädels. <span class="src">Buch S. 39</span> <span class="src">PPT Auge, Folie 2</span></td></tr>
+<tr><td><b>Augenlider</b></td><td>verschließen das Auge, z. B. zum Schutz vor <b>Fremdkörpern</b> oder <b>grellem Licht</b> <span class="src">Buch S. 39</span></td></tr>
+<tr><td><b>Tränendrüse</b> (Tränenflüssigkeit)</td><td>hält die Augen <b>feucht</b> und <b>tötet Bakterien</b> ab <span class="src">Buch S. 39</span></td></tr>
+<tr><td><b>Tränensack</b> mit <b>Tränenröhrchen</b> und <b>Tränennasengang</b></td><td>in der PPT als Schutzmechanismus beschriftet <span class="src">PPT Auge, Folie 2</span></td></tr>
+<tr><td><b>Augenbraue</b>, <b>Wimpern</b></td><td>in der PPT als Schutzmechanismen beschriftet <span class="src">PPT Auge, Folie 2</span></td></tr>
+</table></div>
+<div class="zusatz"><div class="zl">💡 Zusatz (nicht aus den Unterlagen)</div>
+Die Tränenflüssigkeit fließt über die Tränenröhrchen und den Tränennasengang in die Nase ab. Deshalb rinnt beim Weinen oft auch die Nase.</div>
+</div>
+
+<div class="sub" data-title="Bauteile (Schema)">
+<h3>Aufbau des menschlichen Auges</h3>
+<p>Klick auf einen Begriff oder direkt ins Schema. Du siehst dann die Erklärung aus der PPT und aus dem Buch.</p>
+<div class="eyewrap">
+<figure class="schema" style="margin:0">
+<svg id="eyeSvg" viewBox="0 0 420 300" role="img" aria-label="Vereinfachtes Schema des Auges">
+  <polygon class="p" data-k="muskel" points="262,56 410,24 414,44 290,70" fill="#e57373"/>
+  <polygon class="p" data-k="muskel" points="262,244 410,276 414,256 290,230" fill="#e57373"/>
+  <circle class="p" data-k="glas" cx="230" cy="150" r="94" fill="#dbeafe"/>
+  <path class="p" data-k="haut" d="M145.7,79.3 A110,110 0 1 1 145.7,220.7" fill="none" stroke="#9ca3af" stroke-width="11"/>
+  <path class="p" data-k="ader" d="M151.9,84.4 A102,102 0 1 1 151.9,215.6" fill="none" stroke="#e05252" stroke-width="6"/>
+  <path class="p" data-k="netz" d="M168.3,76.5 A96,96 0 1 1 168.3,223.5" fill="none" stroke="#facc15" stroke-width="5"/>
+  <polygon class="p" data-k="nerv" points="332,160 416,166 416,190 332,186" fill="#fde68a" stroke="#ca8a04"/>
+  <ellipse class="p" data-k="gelb" cx="324" cy="132" rx="5" ry="10" fill="#f59e0b" stroke="#92400e"/>
+  <ellipse class="p" data-k="blind" cx="322" cy="173" rx="5" ry="10" fill="#1f2937"/>
+  <path class="p" data-k="kammer" d="M143,88 Q93,150 143,212 L150,200 L150,170 Q147,150 150,130 L150,100 Z" fill="#bfdbfe"/>
+  <path class="p" data-k="horn" d="M145.7,79.3 Q85,150 145.7,220.7" fill="none" stroke="#60a5fa" stroke-width="6"/>
+  <line class="p" data-k="iris" x1="150" y1="92" x2="150" y2="128" stroke="#2f855a" stroke-width="7"/>
+  <line class="p" data-k="iris" x1="150" y1="172" x2="150" y2="208" stroke="#2f855a" stroke-width="7"/>
+  <g class="p" data-k="baender" stroke="#a16207" stroke-width="2.5">
+    <line x1="160" y1="118" x2="166" y2="104"/><line x1="166" y1="120" x2="170" y2="104"/>
+    <line x1="160" y1="182" x2="166" y2="196"/><line x1="166" y1="180" x2="170" y2="196"/>
+    <rect x="156" y="100" width="18" height="22" fill="transparent" stroke="none"/><rect x="156" y="178" width="18" height="22" fill="transparent" stroke="none"/>
+  </g>
+  <ellipse class="p" data-k="zili" cx="168" cy="95" rx="8" ry="10" fill="#c2410c"/>
+  <ellipse class="p" data-k="zili" cx="168" cy="205" rx="8" ry="10" fill="#c2410c"/>
+  <ellipse class="p" data-k="linse" cx="163" cy="150" rx="13" ry="33" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <rect class="p" data-k="pupille" x="143" y="130" width="12" height="40" fill="transparent" stroke="#111" stroke-dasharray="3 3"/>
+  <text x="14" y="150" font-size="13" fill="#555">Licht →</text>
+</svg>
+<figcaption>Vereinfachtes, selbst gezeichnetes Schema nach Buch Abb. 61 und PPT Auge, Folie 3 (nicht maßstabsgetreu).</figcaption>
+</figure>
+<div>
+  <div class="partlist" id="partList"></div>
+  <div class="partinfo" id="partInfo">Wähle ein Bauteil aus.</div>
+</div>
+</div>
+<script>
+window.EYE_PARTS={
+ haut:{name:"harte Augenhaut",ppt:"Aus festem, weißen Bindegewebe; schützt das Auge nach außen.",buch:"Die Wand des Augapfels besteht aus festem, weißem Bindegewebe (harte Augenhaut), das das Auge nach außen hin schützt."},
+ horn:{name:"Hornhaut",ppt:"Vorgewölbter, durchsichtiger Teil der Augenhaut an der Vorderseite des Auges.",buch:"An der Augenvorderseite ist die harte Augenhaut vorgewölbt und durchsichtig: die Hornhaut."},
+ ader:{name:"Aderhaut",ppt:"Versorgt das Auge mit Blut.",buch:"Dünne Schicht innen an der harten Augenhaut, zur Blutversorgung."},
+ netz:{name:"Netzhaut (Retina)",ppt:"Innerste Hautschicht des Auges; mit tausenden Lichtsinneszellen, die elektrische Impulse erzeugen.",buch:"Innerste Schicht. Tausende Sinneszellen werden durch Licht gereizt und erzeugen elektrische Impulse, die über den Sehnerv ins Gehirn geleitet werden."},
+ gelb:{name:"gelber Fleck",ppt:"Stelle in der Netzhaut mit besonders hoher Dichte an Sehsinneszellen.",buch:"Kleiner Teil der Netzhaut mit besonders hoher Dichte an Sinneszellen; Bereich des schärfsten Sehens."},
+ blind:{name:"blinder Fleck",ppt:"Bereich ohne Sehsinneszellen; Stelle, an welcher der Sehnerv aus dem Auge austritt.",buch:"Dort tritt der Sehnerv aus dem Auge aus. Es gibt keine Sinneszellen, die durch Licht gereizt werden können."},
+ nerv:{name:"Sehnerv",ppt:"Verbindung des Auges zum Gehirn; Impulsweiterleitung.",buch:"Leitet die elektrischen Impulse ins Gehirn weiter."},
+ glas:{name:"Glaskörper",ppt:"Gallertartig; füllt den Hohlraum des Auges aus.",buch:"Ein gallertartiger Glaskörper füllt den Hohlraum des Auges aus."},
+ iris:{name:"Iris (Regenbogenhaut)",ppt:"Gefärbter Teil der Aderhaut an der Vorderseite des Auges; umgibt die Pupille und reguliert deren Weite.",buch:"Die Aderhaut ist im Bereich der Hornhaut zur Regenbogenhaut (Iris) umgestaltet; sie umgibt die Pupille. Sie wirkt wie eine Blende und regelt die Lichtmenge (S. 40).",bs:"Buch S. 39–40"},
+ pupille:{name:"Pupille (Pupillenöffnung)",ppt:"Reguliert den Einfall des Lichts; kann enger oder weiter werden.",buch:"Kreisrunde Sehöffnung, hinter der die Linse liegt."},
+ kammer:{name:"Kammerwasser",ppt:"Durchsichtige Flüssigkeit in der vorderen Augenkammer, welche Hornhaut und Linse voneinander trennt.",buch:"Hornhaut und Linse sind durch die vordere Augenkammer getrennt, die mit Flüssigkeit (Kammerwasser) gefüllt ist."},
+ linse:{name:"Linse",ppt:"Ermöglicht durch Formveränderung Sehen in Ferne und Nähe.",buch:"Liegt hinter der Pupille. Wenn der Ziliarmuskel sich zusammenzieht, lässt der Zug der Linsenbänder nach und die Linse wird wegen ihrer Elastizität gekrümmt."},
+ baender:{name:"Linsenbänder",ppt:"Verbindung der Linse mit dem Ziliarmuskel.",buch:"Verbinden die Linse mit dem ringförmigen Ziliarmuskel."},
+ zili:{name:"Ziliarmuskel",ppt:"Ringförmiger Muskel; über Linsenbänder mit Linse verbunden; verändert Form der Linse.",buch:"Ringförmiger Muskel, der die Form der Linse verändern kann."},
+ muskel:{name:"Augenmuskel",ppt:"Ermöglicht die Bewegung der Augen.",buch:""}
+};
+</script>
+<div class="diff"><div class="dl">⚖️ Kleiner Unterschied Buch / PPT</div>
+In der <b>PPT</b> steht bei der <b>Pupillenöffnung</b>: „reguliert den Einfall des Lichts“ <span class="src">PPT Auge, Folie 3</span>. Im <b>Buch</b> ist es die <b>Iris</b>, die als Blende die Lichtmenge regelt, indem sie die Pupillenweite verändert <span class="src">Buch S. 40</span>. Beides passt zusammen: Die Iris verstellt die Pupille, und durch die Pupille fällt das Licht.</div>
+
+<h3>Die drei Schichten der Augenwand</h3>
+<div class="flow">
+<div class="st"><b>außen: harte Augenhaut</b>: festes, weißes Bindegewebe, Schutz; vorne durchsichtig = <b>Hornhaut</b></div><div class="ar">↓</div>
+<div class="st"><b>Mitte: Aderhaut</b>: Blutversorgung; vorne umgestaltet zur <b>Iris</b></div><div class="ar">↓</div>
+<div class="st"><b>innen: Netzhaut (Retina)</b>: Sinneszellen; mit <b>gelbem Fleck</b> und <b>blindem Fleck</b></div>
+</div>
+<span class="src">Buch S. 39</span>
+</div>
+
+<div class="sub" data-title="Gelber & blinder Fleck">
+<h3>Gelber Fleck</h3>
+<p>Ein kleiner Teil der Netzhaut hat eine <b>besonders hohe Dichte an Sinneszellen</b>. Das ist der <b>gelbe Fleck</b>, der Bereich des <b>schärfsten Sehens</b>. <span class="src">Buch S. 39</span></p>
+<h3>Blinder Fleck</h3>
+<p>Dort, wo der <b>Sehnerv</b> aus dem Auge austritt, gibt es <b>keine Sinneszellen</b>, die durch Licht gereizt werden können: der <b>blinde Fleck</b>. <span class="src">Buch S. 39</span> <span class="src">PPT Auge, Folie 3</span></p>
+<p>Normalerweise nehmen wir die <b>Lücke im Gesichtsfeld</b> nicht wahr: Die <b>Bild verarbeitenden Regionen des Großhirns ergänzen diese Lücke</b>. Mit einem Versuch kann man den blinden Fleck aber nachweisen. <span class="src">Buch S. 39</span></p>
+<div class="versuch"><div class="vl">🔬 Versuch aus dem Buch: Wo liegt der blinde Fleck?</div>
+<b>Material:</b> weißes Blatt Papier, Stift<br>
+<b>Durchführung:</b> Zeichne einen <b>Kreis</b> und einen <b>Stern</b> waagrecht nebeneinander, je ca. <b>1 cm</b> groß, im Abstand von <b>11 cm</b>. Halte das Blatt in Armlänge vor die Augen. <b>Schließe das rechte Auge</b> und schau mit dem <b>linken Auge auf den Stern</b>. Rück das Blatt langsam näher heran.<br>
+<b>Aufgabe:</b> Erläutere deine Beobachtung und nenne die Ursache. <span class="src">Buch S. 39</span>
+</div>
+<p style="font-size:.9rem;color:#52606d">Zum schnellen Ausprobieren am Bildschirm (der Abstand ist je nach Gerät nicht genau 11 cm):</p>
+<div class="bf"><span>○</span>☆</div>
+<div class="zusatz"><div class="zl">💡 Zusatz (nicht aus den Unterlagen)</div>
+Erwartete Beobachtung: In einem bestimmten Abstand <b>verschwindet der Kreis</b>. Sein Bild fällt dann genau auf den blinden Fleck, wo keine Sinneszellen sind. Das Gehirn „füllt“ die Stelle mit dem weißen Hintergrund auf.</div>
+</div>
+
+<div class="sub" data-title="Fachbegriffe">
+<h3>Fachbegriffe</h3>
+<dl class="terms">
+<dt>harte Augenhaut</dt><dd>Äußere Schicht aus festem, weißem Bindegewebe; schützt das Auge. <span class="src">Buch S. 39</span></dd>
+<dt>Hornhaut</dt><dd>Vorgewölbter, durchsichtiger Teil der harten Augenhaut an der Vorderseite. <span class="src">Buch S. 39</span></dd>
+<dt>Aderhaut</dt><dd>Dünne Schicht unter der harten Augenhaut; versorgt das Auge mit Blut. <span class="src">Buch S. 39</span></dd>
+<dt>Netzhaut (Retina)</dt><dd>Innerste Schicht mit tausenden Lichtsinneszellen, die elektrische Impulse erzeugen. <span class="src">Buch S. 39</span> <span class="src">PPT Auge, Folie 3</span></dd>
+<dt>gelber Fleck</dt><dd>Stelle mit besonders hoher Dichte an Sinneszellen; schärfstes Sehen. <span class="src">Buch S. 39</span></dd>
+<dt>blinder Fleck</dt><dd>Austrittsstelle des Sehnervs; keine Sinneszellen. <span class="src">Buch S. 39</span></dd>
+<dt>Sehnerv</dt><dd>Verbindung des Auges zum Gehirn; leitet Impulse weiter. <span class="src">PPT Auge, Folie 3</span></dd>
+<dt>Iris (Regenbogenhaut)</dt><dd>Gefärbter, umgestalteter Teil der Aderhaut; umgibt die Pupille und reguliert ihre Weite. <span class="src">Buch S. 39</span> <span class="src">PPT Auge, Folie 3</span></dd>
+<dt>Pupille</dt><dd>Kreisrunde Sehöffnung; durch sie fällt Licht ins Auge. <span class="src">Buch S. 39</span></dd>
+<dt>vordere Augenkammer / Kammerwasser</dt><dd>Mit durchsichtiger Flüssigkeit (Kammerwasser) gefüllter Raum zwischen Hornhaut und Linse. <span class="src">Buch S. 39</span></dd>
+<dt>Linse</dt><dd>Liegt hinter der Pupille; ermöglicht durch Formveränderung Sehen in Ferne und Nähe. <span class="src">PPT Auge, Folie 3</span></dd>
+<dt>Linsenbänder</dt><dd>Verbinden die Linse mit dem Ziliarmuskel. <span class="src">Buch S. 39</span></dd>
+<dt>Ziliarmuskel</dt><dd>Ringförmiger Muskel; verändert über die Linsenbänder die Form der Linse. <span class="src">Buch S. 39</span></dd>
+<dt>Glaskörper</dt><dd>Gallertartig; füllt den Hohlraum des Auges aus. <span class="src">Buch S. 39</span></dd>
+<dt>Augenmuskeln</dt><dd>Ermöglichen die Bewegung der Augen. <span class="src">PPT Auge, Folie 3</span></dd>
+</dl>
+</div>
+
+<div class="sub" data-title="Zusammenfassung">
+<h3>Das Wichtigste</h3>
+<ul>
+<li>Schutz: <b>knöcherne Augenhöhle</b>, <b>Lider</b>, <b>Wimpern</b>, <b>Augenbraue</b>, <b>Tränenflüssigkeit</b> (feucht halten, Bakterien töten).</li>
+<li>Augenwand von außen nach innen: <b>harte Augenhaut</b> (vorne: <b>Hornhaut</b>) → <b>Aderhaut</b> (vorne: <b>Iris</b>) → <b>Netzhaut</b>.</li>
+<li><b>Gelber Fleck</b> = schärfstes Sehen; <b>blinder Fleck</b> = Sehnerv-Austritt, keine Sinneszellen (Lücke ergänzt das Großhirn).</li>
+<li>Zwischen Hornhaut und Linse: <b>vordere Augenkammer</b> mit <b>Kammerwasser</b>.</li>
+<li><b>Linse</b> ↔ <b>Linsenbänder</b> ↔ <b>Ziliarmuskel</b> (ringförmig) ⇒ Formänderung der Linse.</li>
+<li><b>Glaskörper</b> (gallertartig) füllt das Auge.</li>
+</ul>
+</div>
+
+<div class="sub" data-title="Wiederholung">
+<h3>Teste dich selbst</h3>
+<details class="qa"><summary>Nenne die Schutzeinrichtungen des Auges.</summary><div class="ans">Knöcherne Augenhöhle, Augenlider, Wimpern, Augenbraue, Tränendrüse (Tränenflüssigkeit), Tränensack mit Tränenröhrchen und Tränennasengang. <span class="src">Buch S. 39</span> <span class="src">PPT Auge, Folie 2</span></div></details>
+<details class="qa"><summary>Welche Aufgaben hat die Tränenflüssigkeit?</summary><div class="ans">Sie hält die Augen feucht und tötet Bakterien ab. <span class="src">Buch S. 39</span></div></details>
+<details class="qa"><summary>Nenne die drei Schichten der Augenwand von außen nach innen.</summary><div class="ans">Harte Augenhaut, Aderhaut, Netzhaut (Retina). <span class="src">Buch S. 39</span></div></details>
+<details class="qa"><summary>Was ist die Hornhaut?</summary><div class="ans">Der vorgewölbte, durchsichtige Teil der harten Augenhaut an der Vorderseite des Auges. <span class="src">Buch S. 39</span> <span class="src">PPT Auge, Folie 3</span></div></details>
+<details class="qa"><summary>Erkläre den Unterschied zwischen gelbem und blindem Fleck.</summary><div class="ans">Gelber Fleck: besonders hohe Dichte an Sinneszellen, Bereich des schärfsten Sehens. Blinder Fleck: Austrittsstelle des Sehnervs, dort gibt es keine Sinneszellen. <span class="src">Buch S. 39</span></div></details>
+<details class="qa"><summary>Warum bemerken wir den blinden Fleck normalerweise nicht?</summary><div class="ans">Die Bild verarbeitenden Regionen des Großhirns ergänzen die Lücke im Gesichtsfeld. <span class="src">Buch S. 39</span></div></details>
+<details class="qa"><summary>Was ist die Iris, und welche Aufgabe hat sie?</summary><div class="ans">Die Regenbogenhaut, ein gefärbter, umgestalteter Teil der Aderhaut. Sie umgibt die Pupille und reguliert deren Weite (Blende). <span class="src">Buch S. 39–40</span> <span class="src">PPT Auge, Folie 3</span></div></details>
+<details class="qa"><summary>Was trennt Hornhaut und Linse?</summary><div class="ans">Die vordere Augenkammer, die mit Kammerwasser (durchsichtige Flüssigkeit) gefüllt ist. <span class="src">Buch S. 39</span></div></details>
+<details class="qa"><summary>Wie hängen Linse, Linsenbänder und Ziliarmuskel zusammen?</summary><div class="ans">Die Linse ist durch die Linsenbänder mit dem ringförmigen Ziliarmuskel verbunden. Der Ziliarmuskel kann so die Form der Linse verändern. <span class="src">Buch S. 39</span></div></details>
+<details class="qa"><summary>Was füllt den Hohlraum des Auges aus?</summary><div class="ans">Der gallertartige Glaskörper. <span class="src">Buch S. 39</span></div></details>
+</div>
+
+<div class="sub extras" data-title="Bilder & Randspalte (Buch)">
+<h3>Was sonst noch auf der Buchseite steht</h3>
+<h4>Buch S. 39</h4>
+<ul>
+<li><span class="tag abb">Abb. 60</span> Ein menschliches Auge (Foto).</li>
+<li><span class="tag abb">Abb. 61</span> Aufbau des menschlichen Auges: harte Augenhaut, Augenmuskel, Pupillenöffnung, Linsenbänder, Linse, Iris, Kammerwasser, Hornhaut, Ziliarmuskel, Aderhaut, Retina (Netzhaut), gelber Fleck, Sehnerv, blinder Fleck, Glaskörper.</li>
+<li><span class="tag vs">Versuch</span> „Wo liegt der blinde Fleck?“ (siehe Unter-Tab „Gelber & blinder Fleck“).</li>
+</ul>
+<h4>PPT Auge</h4>
+<ul>
+<li><span class="tag abb">Folie 1</span> Foto eines menschlichen Auges.</li>
+<li><span class="tag abb">Folie 2</span> Foto mit Beschriftung der Schutzmechanismen.</li>
+<li><span class="tag abb">Folie 3</span> Schema wie Buch Abb. 61, zu jedem Teil erscheint eine Erklärung (diese stehen im Schema oben).</li>
+</ul>
+</div>
+</section>
+
+<!-- ================= THEMA 3: SCHARF SEHEN ================= -->
+<section class="topic" data-title="Scharf sehen" data-group="Auge" data-icon="👓" data-color="#6d28d9" data-src="Buch S. 40–41 · PPT Auge, Folie 4–8">
+
+<div class="sub" data-title="Überblick">
+<h3>Worum geht es?</h3>
+<p>Damit wir scharf sehen, muss das Licht <b>gebrochen</b> und genau auf der <b>Netzhaut</b> gebündelt werden. Dabei entsteht ein <b>verkleinertes, verkehrtes</b> Bild. <span class="src">Buch S. 40</span></p>
+<p>Die <b>Iris</b> regelt wie eine Blende, wie viel Licht ins Auge fällt. <span class="src">Buch S. 40</span></p>
+<p>Damit wir nah und fern scharf sehen, verändert die Linse ihre Form: die <b>Akkommodation</b>. Mit dem Alter klappt das schlechter (<b>Altersweitsichtigkeit</b>). <span class="src">Buch S. 40–41</span></p>
+<p>Ist der Augapfel zu lang oder zu kurz, entsteht <b>Kurz-</b> bzw. <b>Weitsichtigkeit</b>. <span class="src">Buch S. 41</span></p>
+</div>
+
+<div class="sub" data-title="Lichtbrechung">
+<h3>Lichtbrechung</h3>
+<p>Beim Linsenauge sammelt ein <b>mehrstufiger, lichtbrechender Apparat</b> das Licht und wirft es auf die Netzhaut. <span class="src">Buch S. 40</span></p>
+<div class="merke"><div class="ml">Definition</div><b>Brechung</b> = Veränderung der <b>Verlaufsrichtung</b> von Lichtstrahlen beim Übergang zwischen zwei Medien. <span class="src">Buch S. 40</span> <span class="src">PPT Auge, Folie 4</span></div>
+<p>Im menschlichen Auge wird das Licht an <b>vier Grenzflächen</b> gebrochen: <span class="src">Buch S. 40</span> <span class="src">PPT Auge, Folie 4</span></p>
+<ol>
+<li>Luft ↔ Hornhaut</li>
+<li>Hornhaut ↔ Kammerwasser</li>
+<li>Kammerwasser ↔ Linse</li>
+<li>Linse ↔ Glaskörper</li>
+</ol>
+<p>Nach den Gesetzen der Optik entsteht auf der Netzhaut ein <b>verkleinertes, verkehrtes</b> (auf dem Kopf stehendes) Abbild der Umgebung. <span class="src">Buch S. 40, Abb. 62</span></p>
+<div class="zusatz"><div class="zl">💡 Zusatz (nicht aus den Unterlagen)</div>
+Brechung kennst du aus dem Alltag: Ein Strohhalm in einem Wasserglas sieht an der Wasseroberfläche „geknickt“ aus. Das Licht ändert dort seine Richtung, weil es von Wasser in Luft übergeht.</div>
+
+<h3>Die Iris als Blende</h3>
+<p>Die <b>Iris</b> wirkt als <b>Blende</b>: Sie reguliert die einfallende Lichtmenge, indem sie die <b>Pupillenweite</b> verändert. <span class="src">Buch S. 40</span></p>
+<ul>
+<li>große Helligkeit → Pupille wird <b>verengt</b></li>
+<li>weniger Licht → Pupille wird <b>erweitert</b></li>
+</ul>
+<div class="versuch"><div class="vl">🔬 Versuch aus dem Buch: Pupillenbeobachtung und Vergleich mit dem Katzenauge</div>
+<b>Material:</b> Bleistift, weißes Papier, Taschenlampen<br>
+<b>Durchführung:</b> Zu zweit oder in Kleingruppen. Die Versuchsperson hält die flache Hand als Trennwand senkrecht an den Nasenrücken. Ein Auge wird ca. <b>3 s</b> mit der Taschenlampe beleuchtet (Abstand ca. <b>30–50 cm</b>, nicht zu stark blenden). Beobachte die Pupillenreaktion <b>beider</b> Augen und notiere das Ergebnis.<br>
+<b>Zusatzaufgabe:</b> Abb. 63 zeigt die Pupille einer Katze bei Helligkeit, Dämmerung und Dunkelheit. Beschreibe den Unterschied zur Pupillenreaktion des Menschen. <span class="src">Buch S. 40</span></div>
+</div>
+
+<div class="sub" data-title="Akkommodation">
+<h3>Akkommodation – Fern- und Naheinstellung der Linse</h3>
+<p>Ein Gegenstand wird nur scharf gesehen, wenn seine Bildpunkte <b>genau auf der Netzhaut</b> liegen. Je nach Entfernung muss die Linse passend <b>gekrümmt</b> werden. <span class="src">Buch S. 40</span></p>
+<div class="merke"><div class="ml">Definition</div><b>Akkommodation</b> = Anpassung der Linsenkrümmung an die Entfernung des Gegenstands. Dabei ändert sich die <b>Brechkraft</b> der Linse (Einheit: <b>Dioptrie</b>). Ohne Akkommodation könnte ein Auge nur in einer bestimmten Entfernung scharf sehen. <span class="src">Buch S. 40</span></div>
+<div class="tw"><table>
+<tr><th></th><th>Fernakkommodation (Sehen in der Ferne)</th><th>Nahakkommodation (Sehen in der Nähe)</th></tr>
+<tr><td><b>Ziliarmuskel</b></td><td><b>entspannt</b>, liegt relativ weit außen</td><td><b>kontrahiert</b> (zieht sich zusammen)</td></tr>
+<tr><td><b>Linsenbänder</b></td><td>stehen <b>auf Zug</b></td><td>verlieren ihre <b>Spannung</b></td></tr>
+<tr><td><b>Linse</b></td><td>wird in eine <b>flache</b> Form gezogen</td><td>krümmt sich wegen ihrer <b>Eigenelastizität</b> (kugelig)</td></tr>
+<tr><td><b>Brechkraft</b></td><td><b>niedrig</b></td><td><b>hoch</b></td></tr>
+<tr><td><b>Ergebnis</b></td><td>scharf sehen in der <b>Ferne</b></td><td>scharf sehen in der <b>Nähe</b></td></tr>
+</table></div>
+<span class="src">Buch S. 40, Abb. 64</span> <span class="src">PPT Auge, Folie 5–6</span>
+<div class="zusatz"><div class="zl">💡 Zusatz (nicht aus den Unterlagen)</div>
+Das wirkt auf den ersten Blick verkehrt: Der Muskel <b>spannt</b> sich an, und trotzdem werden die Bänder <b>locker</b>. Der Grund: Der Ziliarmuskel ist ein <b>Ring</b>. Zieht er sich zusammen, wird der Ring enger und rückt näher an die Linse heran. Die Bänder hängen dann durch, wie eine Wäscheleine, deren Pfosten man zusammenschiebt.</div>
+<p>Der Mensch kann die Brechkraft seiner Linse um <b>bis zu 14 Dioptrien</b> verändern und so mühelos von Nah- auf Fernsicht umstellen. <span class="src">Buch S. 41</span></p>
+<p><b>Dioptrie</b>: Maßeinheit für die Stärke der Brechkraft einer Linse; Kehrwert der in Metern gemessenen Brennweite (1 dpt = 1 m⁻¹). <span class="src">Buch S. 41, Randspalte</span></p>
+<div class="hint"><div class="hl">📝 Schreibweise</div>Die PPT schreibt „Akkomodation“ (mit einem m), das Buch in der Überschrift auch, in der Bildunterschrift aber „Akkommodation“. Richtig ist <b>Akkommodation</b>.</div>
+</div>
+
+<div class="sub" data-title="Nahpunkt & Alterssicht">
+<h3>Nahpunkt</h3>
+<div class="merke"><div class="ml">Definition (PPT)</div>Der <b>Nahpunkt</b> ist jener Punkt, bis zu dem Gegenstände in der Nähe <b>maximal scharfgestellt</b> werden können. Mehr kann sich die Linse aufgrund ihrer <b>Eigenelastizität</b> nicht zusammenziehen bzw. krümmen. <span class="src">PPT Auge, Folie 6</span></div>
+<ul>
+<li>Junge Menschen: Nahpunkt bei etwa <b>10 cm</b>. <span class="src">Buch S. 41</span> <span class="src">PPT Auge, Folie 6</span></li>
+<li>Im Alter rückt der Nahpunkt <b>immer weiter vom Auge weg</b>.</li>
+<li>Diese altersbedingte Abnahme der Sehschärfe im Nahbereich heißt <b>Altersweitsichtigkeit</b>.</li>
+</ul>
+<div class="diff"><div class="dl">⚖️ Buch und PPT erklären die Ursache unterschiedlich</div>
+<b>Buch:</b> Ursache ist eine durch das Alter bedingte <b>Verhärtung der Linse</b>. <span class="src">Buch S. 41</span><br>
+<b>PPT:</b> Die <b>Eigenelastizität</b> der Linse lässt mit dem Alter nach. <span class="src">PPT Auge, Folie 6</span><br>
+Das ist kein echter Widerspruch: Eine härtere Linse ist weniger elastisch. Lerne am besten beide Formulierungen.</div>
+<div class="versuch"><div class="vl">🔬 Versuch aus dem Buch: Den Nahpunkt ermitteln</div>
+<b>Material:</b> Schulbuch, Lineal<br>
+<b>Durchführung:</b> Zu zweit oder in Kleingruppen. Führe den Buchtext so weit an deine Augen, bis er gerade noch scharf erscheint. Die Partnerin oder der Partner misst den Abstand zwischen Buch und Augen. Ermittle auch den Nahpunkt älterer Personen (30 bis 70 Jahre) und trage alles in eine Tabelle ein (Versuchsperson, Abstand in cm, Alter). Vergleiche und interpretiere die Werte. <span class="src">Buch S. 41</span></div>
+<div class="hint"><div class="hl">📝 Achtung, Verwechslungsgefahr</div>
+<b>Altersweitsichtigkeit</b> (Ursache: Linse wird hart/weniger elastisch) <span class="src">Buch S. 41</span> ist etwas anderes als <b>Weitsichtigkeit</b> (Ursache: Augapfel zu kurz) <span class="src">Buch S. 41</span>. Beides steht in den Unterlagen.</div>
+</div>
+
+<div class="sub" data-title="Kurz- & Weitsichtigkeit">
+<h3>Kurz- und Weitsichtigkeit</h3>
+<p>Kurz- und Weitsichtigkeit sind <b>Fehlsichtigkeiten</b> des Auges. <span class="src">Buch S. 41</span></p>
+<div class="tw"><table>
+<tr><th></th><th>Kurzsichtigkeit</th><th>Weitsichtigkeit</th></tr>
+<tr><td><b>Augapfel</b></td><td>zu <b>lang</b></td><td>zu <b>kurz</b></td></tr>
+<tr><td><b>Lichtstrahlen vereinen sich …</b></td><td>schon <b>vor</b> der Netzhaut</td><td>erst <b>hinter</b> der Netzhaut</td></tr>
+<tr><td><b>Brechkraft der Linse</b> (im Verhältnis)</td><td>zu <b>groß</b></td><td>zu <b>gering</b></td></tr>
+<tr><td><b>Scharf gesehen werden …</b></td><td>nur <b>nahe</b> Gegenstände</td><td>nur <b>ferne</b> Gegenstände</td></tr>
+</table></div>
+<span class="src">Buch S. 41, Abb. 65</span> <span class="src">PPT Auge, Folie 7–8</span>
+<figure class="schema">
+<div class="two" style="grid-template-columns:repeat(3,1fr)">
+<svg id="svNormal" viewBox="0 0 230 155"></svg>
+<svg id="svKurz" viewBox="0 0 230 155"></svg>
+<svg id="svWeit" viewBox="0 0 230 155"></svg>
+</div>
+<figcaption>Selbst gezeichnetes Schema: parallele Lichtstrahlen (rot), Linse, Netzhaut (gelbe Linie), Treffpunkt der Strahlen (schwarzer Punkt). Nach Buch Abb. 65 / PPT Folie 7–8.</figcaption>
+</figure>
+<p>Die Unterlagen sagen: Bei Kurzsichtigkeit ist das Bild unscharf, weil sich die Lichtstrahlen <b>schon vor</b> der Netzhaut vereinen; bei Weitsichtigkeit, weil sie sich <b>erst nach</b> der Netzhaut vereinen. <span class="src">PPT Auge, Folie 7–8</span></p>
+<p>Buch-Aufgabe: „Nenne die Möglichkeiten, die es gibt, um die beiden Fehlsichtigkeiten zu behandeln.“ Die Antwort steht nicht in den Unterlagen. <span class="src">Buch S. 41</span></p>
+<div class="zusatz"><div class="zl">💡 Zusatz (nicht aus den Unterlagen)</div>
+Behandlung: <b>Brille</b> oder <b>Kontaktlinsen</b>, eventuell eine Augenlaser-Operation.<br>
+• Kurzsichtigkeit: <b>Zerstreuungslinse</b> (konkav, in der Mitte dünner). Sie schwächt die Brechung ab, damit sich die Strahlen weiter hinten, auf der Netzhaut, treffen.<br>
+• Weitsichtigkeit: <b>Sammellinse</b> (konvex, in der Mitte dicker). Sie verstärkt die Brechung, damit sich die Strahlen früher treffen.</div>
+</div>
+
+<div class="sub" data-title="Fachbegriffe">
+<h3>Fachbegriffe</h3>
+<dl class="terms">
+<dt>Brechung</dt><dd>Veränderung der Verlaufsrichtung von Lichtstrahlen beim Übergang zwischen zwei Medien. <span class="src">Buch S. 40</span> <span class="src">PPT Auge, Folie 4</span></dd>
+<dt>Blende</dt><dd>Funktion der Iris: reguliert die einfallende Lichtmenge über die Pupillenweite. <span class="src">Buch S. 40</span></dd>
+<dt>Akkommodation</dt><dd>Fern- und Naheinstellung der Linse durch Veränderung ihrer Krümmung. <span class="src">Buch S. 40</span></dd>
+<dt>Brechkraft</dt><dd>Wie stark eine Linse das Licht bricht; ändert sich bei der Akkommodation. <span class="src">Buch S. 40</span></dd>
+<dt>Dioptrie (dpt)</dt><dd>Maßeinheit für die Brechkraft; Kehrwert der Brennweite in Metern (1 dpt = 1 m⁻¹). <span class="src">Buch S. 41</span></dd>
+<dt>Eigenelastizität</dt><dd>Fähigkeit der Linse, sich von selbst zu krümmen, wenn die Linsenbänder locker sind. <span class="src">Buch S. 40</span> <span class="src">PPT Auge, Folie 6</span></dd>
+<dt>Nahpunkt</dt><dd>Punkt, bis zu dem Gegenstände in der Nähe maximal scharfgestellt werden können; jung ca. 10 cm. <span class="src">Buch S. 41</span> <span class="src">PPT Auge, Folie 6</span></dd>
+<dt>Altersweitsichtigkeit</dt><dd>Altersbedingte Abnahme der Sehschärfe im Nahbereich (Linse verhärtet / weniger elastisch). <span class="src">Buch S. 41</span></dd>
+<dt>Kurzsichtigkeit</dt><dd>Augapfel zu lang; Strahlen vereinen sich vor der Netzhaut; nur Nahes scharf. <span class="src">Buch S. 41</span></dd>
+<dt>Weitsichtigkeit</dt><dd>Augapfel zu kurz; Strahlen vereinen sich hinter der Netzhaut; nur Fernes scharf. <span class="src">Buch S. 41</span></dd>
+</dl>
+</div>
+
+<div class="sub" data-title="Zusammenfassung">
+<h3>Das Wichtigste</h3>
+<ul>
+<li><b>Brechung</b> an 4 Grenzflächen: Luft/Hornhaut, Hornhaut/Kammerwasser, Kammerwasser/Linse, Linse/Glaskörper.</li>
+<li>Bild auf der Netzhaut: <b>verkleinert</b> und <b>verkehrt</b>.</li>
+<li><b>Iris</b> = Blende: hell → Pupille eng, dunkel → Pupille weit.</li>
+<li><b>Ferne</b>: Ziliarmuskel entspannt → Bänder gespannt → Linse <b>flach</b> → Brechkraft niedrig.</li>
+<li><b>Nähe</b>: Ziliarmuskel kontrahiert → Bänder locker → Linse <b>kugelig</b> (Eigenelastizität) → Brechkraft hoch.</li>
+<li>Änderung um bis zu <b>14 dpt</b>; <b>Nahpunkt</b> jung ca. <b>10 cm</b>, im Alter weiter weg = <b>Altersweitsichtigkeit</b>.</li>
+<li><b>Kurzsichtig</b>: Augapfel zu lang, Treffpunkt <b>vor</b> der Netzhaut. <b>Weitsichtig</b>: zu kurz, Treffpunkt <b>hinter</b> der Netzhaut.</li>
+</ul>
+</div>
+
+<div class="sub" data-title="Wiederholung">
+<h3>Teste dich selbst</h3>
+<details class="qa"><summary>Was versteht man unter Brechung?</summary><div class="ans">Die Veränderung der Verlaufsrichtung von Lichtstrahlen beim Übergang zwischen zwei Medien. <span class="src">Buch S. 40</span></div></details>
+<details class="qa"><summary>An welchen vier Grenzflächen wird Licht im Auge gebrochen?</summary><div class="ans">Luft/Hornhaut, Hornhaut/Kammerwasser, Kammerwasser/Linse, Linse/Glaskörper. <span class="src">Buch S. 40</span> <span class="src">PPT Auge, Folie 4</span></div></details>
+<details class="qa"><summary>Wie sieht das Bild auf der Netzhaut aus?</summary><div class="ans">Verkleinert und verkehrt. <span class="src">Buch S. 40</span></div></details>
+<details class="qa"><summary>Wie reagiert die Pupille auf Helligkeit und Dunkelheit? Welche Struktur ist dafür zuständig?</summary><div class="ans">Bei großer Helligkeit wird sie verengt, bei wenig Licht erweitert. Zuständig ist die Iris, die als Blende wirkt. <span class="src">Buch S. 40</span></div></details>
+<details class="qa"><summary>Beschreibe die Fernakkommodation.</summary><div class="ans">Ziliarmuskel entspannt, Linsenbänder auf Zug, Linse wird flach gezogen, niedrige Brechkraft, scharfes Sehen in der Ferne. <span class="src">Buch S. 40</span> <span class="src">PPT Auge, Folie 6</span></div></details>
+<details class="qa"><summary>Beschreibe die Nahakkommodation.</summary><div class="ans">Ziliarmuskel kontrahiert, Linsenbänder verlieren Spannung, Linse krümmt sich wegen ihrer Eigenelastizität, hohe Brechkraft, scharfes Sehen in der Nähe. <span class="src">Buch S. 40</span> <span class="src">PPT Auge, Folie 6</span></div></details>
+<details class="qa"><summary>Was ist eine Dioptrie?</summary><div class="ans">Die Maßeinheit für die Stärke der Brechkraft einer Linse; der Kehrwert der in Metern gemessenen Brennweite (1 dpt = 1 m⁻¹). <span class="src">Buch S. 41</span></div></details>
+<details class="qa"><summary>Was ist der Nahpunkt?</summary><div class="ans">Jener Punkt, bis zu dem Gegenstände in der Nähe maximal scharfgestellt werden können. Bei jungen Menschen ca. 10 cm, im Alter weiter weg. <span class="src">PPT Auge, Folie 6</span> <span class="src">Buch S. 41</span></div></details>
+<details class="qa"><summary>Was ist Altersweitsichtigkeit, und was ist die Ursache?</summary><div class="ans">Die altersbedingte Abnahme der Sehschärfe im Nahbereich (Nahpunkt rückt weg). Ursache laut Buch: Verhärtung der Linse; laut PPT: die Eigenelastizität der Linse lässt nach. <span class="src">Buch S. 41</span> <span class="src">PPT Auge, Folie 6</span></div></details>
+<details class="qa"><summary>Erkläre Kurzsichtigkeit.</summary><div class="ans">Der Augapfel ist zu lang. Die Lichtstrahlen von einem entfernten Gegenstand vereinen sich bereits vor der Netzhaut, das Bild ist unscharf. Nur nahe Gegenstände werden scharf gesehen. <span class="src">Buch S. 41</span></div></details>
+<details class="qa"><summary>Erkläre Weitsichtigkeit.</summary><div class="ans">Der Augapfel ist zu kurz. Bei nahen Gegenständen werden die Strahlen nicht stark genug gebrochen und treffen sich erst hinter der Netzhaut, das Bild ist unscharf. Nur ferne Gegenstände werden scharf gesehen. <span class="src">Buch S. 41</span></div></details>
+</div>
+
+<div class="sub extras" data-title="Bilder & Randspalte (Buch)">
+<h3>Was sonst noch auf den Buchseiten steht</h3>
+<h4>Buch S. 40</h4>
+<ul>
+<li><span class="tag abb">Abb. 62</span> Die Brechung der Lichtstrahlen im Linsenauge erzeugt auf der Netzhaut ein verkleinertes, verkehrtes Bild (vereinfachte Darstellung, mit optischer Achse).</li>
+<li><span class="tag abb">Abb. 63</span> Katzenpupille a) bei Helligkeit, b) bei Dämmerung, c) bei Dunkelheit.</li>
+<li><span class="tag abb">Abb. 64</span> Akkommodation: a) und c) flache Linse beim Sehen in die Ferne, b) und d) kugelige Linse beim Sehen in der Nähe (beschriftet: Hornhaut, Iris, Linsenbänder, Linse, Ziliarmuskel).</li>
+<li><span class="tag vs">Versuch</span> Pupillenbeobachtung und Vergleich mit dem Katzenauge (siehe Unter-Tab „Lichtbrechung“).</li>
+</ul>
+<h4>Buch S. 41</h4>
+<ul>
+<li><span class="tag rand">Rand</span> Dioptrie: Maßeinheit für die Stärke der Brechkraft einer Linse, Kehrwert der in Metern gemessenen Brennweite (1 dpt = 1 m⁻¹).</li>
+<li><span class="tag auf">Aufgabe</span> Lies den Text im Buch und gleich danach den Aufschrieb an der Tafel. Erläutere die Veränderung, die deine Linse dabei durchführt.</li>
+<li><span class="tag vs">Versuch</span> Den Nahpunkt ermitteln (siehe Unter-Tab „Nahpunkt & Alterssicht“).</li>
+<li><span class="tag abb">Abb. 65</span> Normalsichtiges, weitsichtiges und kurzsichtiges Auge: Im normalsichtigen Auge ergeben parallel einfallende Strahlen auf der Netzhaut ein scharfes Bild. Weitsichtig: Brechkraft zu gering. Kurzsichtig: Brechkraft zu groß.</li>
+<li><span class="tag auf">Aufgabe</span> Nenne die Möglichkeiten, die beiden Fehlsichtigkeiten zu behandeln.</li>
+</ul>
+</div>
+</section>
+
+<!-- ================= THEMA 4: NETZHAUT & FARBENSEHEN ================= -->
+<section class="topic" data-title="Netzhaut & Farbensehen" data-group="Auge" data-icon="🌈" data-color="#be185d" data-src="Buch S. 42–43 · PPT Auge, Folie 9–12">
+
+<div class="sub" data-title="Überblick">
+<h3>Worum geht es?</h3>
+<p>In der <b>Netzhaut</b> wird Licht in <b>elektrische Impulse</b> umgewandelt. Dafür sorgt der Sehfarbstoff <b>Rhodopsin</b> in den Lichtsinneszellen; die Reaktionskette heißt <b>Sehkaskade</b>. <span class="src">Buch S. 42</span></p>
+<p>Es gibt zwei Arten von Lichtsinneszellen: <b>Stäbchen</b> (hell/dunkel, Dämmerung) und <b>Zapfen</b> (Farben). Drei Zapfentypen (Blau, Grün, Rot) ermöglichen das <b>Farbensehen</b>. <span class="src">Buch S. 42–43</span></p>
+<p>Fallen Zapfen aus, kommt es zu <b>Farbenblindheit</b> oder <b>Farben-Sehschwäche</b>. Bei Hell-Dunkel-Wechseln passt sich das Auge an (<b>Adaptation</b>). <span class="src">Buch S. 43</span></p>
+</div>
+
+<div class="sub" data-title="Bau der Netzhaut">
+<h3>Vom Licht zum Bild – Bau der Netzhaut</h3>
+<p>Die Netzhaut (Retina) besteht aus <b>mehreren Schichten</b>. Darin liegen: <span class="src">Buch S. 42</span></p>
+<ul>
+<li><b>Lichtsinneszellen</b>: <b>Stäbchen</b> und <b>Zapfen</b></li>
+<li><b>Pigmentzellen</b></li>
+<li><b>Nervenzellen</b>: <b>bipolare Zellen</b>, <b>Ganglienzellen</b>, <b>amakrine Zellen</b>, <b>Horizontalzellen</b></li>
+</ul>
+<h4>Reihenfolge der Schichten (laut Abb. 66)</h4>
+<div class="flow">
+<div class="st">Licht kommt aus dem <b>Glaskörper</b> →</div><div class="ar">↓</div>
+<div class="st"><b>Ganglienzellen</b> (ihre Axone laufen gebündelt <b>zum Sehnerv</b>) · dazwischen <b>amakrine Zellen</b></div><div class="ar">↓</div>
+<div class="st"><b>bipolare Zellen</b> · dazwischen <b>Horizontalzellen</b></div><div class="ar">↓</div>
+<div class="st"><b>Lichtsinneszellen</b> (Stäbchen, Zapfen) mit ihren <b>Außengliedern</b></div><div class="ar">↓</div>
+<div class="st"><b>Pigmentzellen</b> → dahinter die <b>Aderhaut</b></div>
+</div>
+<span class="src">Buch S. 42, Abb. 66</span> <span class="src">PPT Auge, Folie 9</span>
+<div class="zusatz"><div class="zl">💡 Zusatz (nicht aus den Unterlagen)</div>
+Wenn du die Reihenfolge anschaust, fällt etwas auf: Das Licht muss erst durch die Nervenzellschichten durch, bevor es die Lichtsinneszellen erreicht. Die lichtempfindlichen Außenglieder zeigen also vom Licht weg, nach hinten zur Aderhaut.</div>
+<h4>Randbegriffe aus dem Buch</h4>
+<dl class="terms">
+<dt>amakrine Zellen</dt><dd>dienen der Verschaltung der Ganglienzellen <span class="src">Buch S. 42, Randspalte</span></dd>
+<dt>Horizontalzellen</dt><dd>dienen der Verschaltung der Lichtsinneszellen; an der Lichtadaptation und der Erhöhung der Bildkontraste beteiligt <span class="src">Buch S. 42, Randspalte</span></dd>
+<dt>Außenglieder</dt><dd>lichtempfindlicher Bereich der Lichtsinneszellen, in dem der Sehfarbstoff chemisch verändert wird; so werden elektrische Signale erzeugt <span class="src">Buch S. 42, Randspalte</span></dd>
+</dl>
+</div>
+
+<div class="sub" data-title="Sehkaskade">
+<h3>Rhodopsin und Sehkaskade</h3>
+<p>Treffen Lichtstrahlen auf die Netzhaut, wird der Sehfarbstoff <b>Rhodopsin</b> in den Lichtsinneszellen <b>chemisch verändert</b>. Das löst eine <b>Reaktionskette</b> aus, die am Ende einen <b>elektrischen Impuls</b> erzeugt: die <b>Sehkaskade</b>. <span class="src">Buch S. 42</span></p>
+<div class="merke"><div class="ml">Rhodopsin (Sehpurpur)</div>Lichtempfindlicher Farbstoff in den Membranen der Lichtsinneszellen. Er besteht aus zwei Teilen: dem Pigmentmolekül <b>Retinal</b> und dem Membranprotein <b>Opsin</b>. <span class="src">Buch S. 42</span> <span class="src">PPT Auge, Folie 10</span></div>
+<div class="tw"><table>
+<tr><th></th><th>🌑 Ruhezustand (Dunkelheit)</th><th>💡 Aktivierung (Licht)</th></tr>
+<tr><td><b>Na⁺-Kanäle</b> in den Außengliedern</td><td><b>geöffnet</b>: positive Ladungen strömen ständig ein</td><td>Retinal absorbiert Licht und spaltet sich von Opsin ab → Reaktionskette → Na⁺-Kanäle <b>geschlossen</b></td></tr>
+<tr><td><b>Lichtsinneszelle</b></td><td>leicht <b>depolarisiert</b></td><td><b>Hyperpolarisation</b></td></tr>
+<tr><td><b>Glutamat</b> (Neurotransmitter)</td><td>wird <b>ständig ausgeschüttet</b></td><td>wird <b>nicht mehr gebildet</b></td></tr>
+<tr><td><b>Synapsen</b> zu Horizontal- und bipolaren Zellen</td><td><b>Hemmung</b> der Synapse (PPT)</td><td>Ionenkanäle der <b>hemmenden Synapsen</b> werden geschlossen</td></tr>
+<tr><td><b>Ganglienzellen</b></td><td>kein Signal</td><td><b>Aktionspotenziale</b> werden ausgelöst</td></tr>
+<tr><td><b>Ergebnis</b></td><td>–</td><td><b>Sehnerv</b> leitet die Impulse gebündelt ins Gehirn → aus Millionen Impulsen entsteht ein <b>subjektiver Bildeindruck</b></td></tr>
+</table></div>
+<span class="src">Buch S. 42</span> <span class="src">PPT Auge, Folie 9–10</span>
+<div class="zusatz"><div class="zl">💡 Zusatz (nicht aus den Unterlagen)</div>
+Merkhilfe: Im Dunkeln „bremst“ die Lichtsinneszelle mit Glutamat ständig die nachfolgenden Zellen. Licht <b>stoppt diese Bremse</b>. Erst dadurch wird ein Signal ans Gehirn geschickt. Licht hemmt also die Hemmung.</div>
+<div class="zusatz"><div class="zl">💡 Zusatz (nicht aus den Unterlagen)</div>
+<b>Depolarisation</b> heißt: Das Zellinnere wird weniger negativ. <b>Hyperpolarisation</b> heißt: Es wird noch negativer als sonst.</div>
+</div>
+
+<div class="sub" data-title="Stäbchen & Zapfen">
+<h3>Zwei Arten von Lichtsinneszellen</h3>
+<div class="tw"><table>
+<tr><th></th><th>Stäbchen</th><th>Zapfen</th></tr>
+<tr><td><b>Anzahl</b></td><td>ca. <b>120 Mio</b></td><td>ca. <b>6 Mio</b></td></tr>
+<tr><td><b>Lage</b></td><td>am <b>Rand</b> der Retina vor allem Stäbchen</td><td>–</td></tr>
+<tr><td><b>Aufgabe</b></td><td><b>Hell-Dunkel-Wahrnehmung</b>; Grautöne</td><td><b>Farbensehen</b></td></tr>
+<tr><td><b>Lichtbedarf</b></td><td>brauchen <b>wenig</b> Licht; nutzen spärliches Licht optimal; viel lichtempfindlicher als Zapfen</td><td>brauchen <b>viel</b> Licht (höhere Lichtintensität)</td></tr>
+<tr><td><b>in der Dämmerung</b></td><td>ermöglichen es, <b>Konturen</b> wahrzunehmen (Dämmerungssehen)</td><td>werden nicht mehr gereizt → die Welt erscheint in <b>Grautönen</b></td></tr>
+<tr><td><b>Arten</b></td><td>–</td><td>3 Typen: <b>Blau</b>, <b>Grün</b>, <b>Rot</b>; decken <b>380–780 nm</b> ab (= sichtbares Licht)</td></tr>
+</table></div>
+<span class="src">Buch S. 42–43</span> <span class="src">PPT Auge, Folie 11</span>
+<p>Die höchste Lichtempfindlichkeit der Zapfen liegt im Bereich des <b>sichtbaren Lichts</b>: Strahlung mit Wellenlängen von <b>380 bis 780 nm</b> erzeugt in den Zapfen elektrische Impulse. <span class="src">Buch S. 42</span></p>
+<h4>Absorptionsmaxima der Zapfen-Farbstoffe</h4>
+<div class="tw"><table>
+<tr><th>Zapfentyp</th><th>höchste Absorption bei</th></tr>
+<tr><td>Blauzapfen</td><td>ca. 445 nm</td></tr>
+<tr><td>Grünzapfen</td><td>ca. 540 nm</td></tr>
+<tr><td>Rotzapfen</td><td>ca. 565 nm</td></tr>
+</table></div>
+<span class="src">Buch S. 43, Abb. 67</span> <span class="src">PPT Auge, Folie 11</span>
+<p>Jeder Zapfentyp enthält einen bestimmten Farbstoff und wird dadurch von unterschiedlichen Wellenlängen angeregt. <span class="src">Buch S. 43, Abb. 67</span></p>
+</div>
+
+<div class="sub" data-title="Farbensehen">
+<h3>Die Welt ist bunt – Farbensehen</h3>
+<p>Die drei Zapfentypen (<b>Blau-, Grün-, Rotzapfen</b>) werden von verschiedenen Wellenlängen unterschiedlich stark gereizt. Je nach Intensität der Reizung werden die Grundfarben <b>Blau, Grün und Rot gemischt</b>. Das Gehirn verarbeitet die Informationen zu sämtlichen Farbtönen des Spektrums. <span class="src">Buch S. 43</span></p>
+<div class="merke"><div class="ml">Additive Farbmischung</div>Werden alle drei Grundfarben (Rot, Grün, Blau) in <b>gleicher Intensität</b> gemischt, entsteht der Farbeindruck <b>Weiß</b>. <span class="src">Buch S. 43</span> <span class="src">PPT Auge, Folie 11</span><br>
+Rot + Grün = <b>Gelb</b> · Rot + Blau = <b>Rosa</b> · Grün + Blau = <b>Türkis</b> <span class="src">Buch S. 43, Abb. 68</span></div>
+<p><b>Probier es aus</b> (wie die drei Diaprojektoren in Abb. 68):</p>
+<div style="text-align:center">
+<button class="btn on" type="button" data-mix="r">Rot</button>
+<button class="btn on" type="button" data-mix="g">Grün</button>
+<button class="btn on" type="button" data-mix="b">Blau</button>
+</div>
+<div class="mix" aria-label="Farbmischung"><div class="r"></div><div class="g"></div><div class="b"></div></div>
+
+<h3>Farbenblindheit und Farben-Sehschwäche</h3>
+<div class="tw"><table>
+<tr><th>Farbenblindheit</th><th>Farben-Sehschwäche</th></tr>
+<tr><td>Ein, zwei oder sogar alle drei Zapfentypen <b>funktionieren nicht</b>. Je nach Art sehen Betroffene <b>gar keine Farben</b> oder <b>bestimmte Farben nicht</b>.</td>
+<td>Ein Zapfentyp funktioniert nur <b>eingeschränkt</b>. Beispiel: <b>Rot-Grün-Sehschwäche</b>: Rot und Grün können kaum unterschieden werden, sie erscheinen als Grau- oder Braunstufen. Wird häufig mit Farbenblindheit verwechselt.</td></tr>
+</table></div>
+<p>Beide Erkrankungen können <b>genetisch bedingt</b> sein oder sich <b>im Laufe des Lebens</b> entwickeln. <span class="src">Buch S. 43</span></p>
+
+<h3>Farbensehen bei Tieren</h3>
+<ul>
+<li>Farbensehen hat sich in <b>allen Wirbeltierklassen</b> entwickelt, aber nicht alle Arten sehen Farben.</li>
+<li>Je <b>nachtaktiver</b> ein Tier, desto <b>mehr Stäbchen</b> und weniger Zapfen (z. B. Marder, Eulen).</li>
+<li>Viele Fische, Amphibien, Reptilien und Vögel haben <b>vier</b> Typen von Farbrezeptoren; ihre <b>UV-Zapfen</b> absorbieren ultraviolettes Licht.</li>
+<li>Bienen und Hummeln haben drei Typen, ihr Farbensehen ist aber um ca. <b>150 nm</b> in Richtung kurzwelliges Licht verschoben: <b>kein Rot</b>, dafür ein Teil des <b>UV-Lichts</b>.</li>
+</ul>
+<span class="src">Buch S. 43, Randspalte</span>
+</div>
+
+<div class="sub" data-title="Hell-/Dunkeladaptation">
+<h3>Hell- und Dunkeladaptation</h3>
+<p>Die Augen können sich gut an <b>unterschiedliche Lichtintensitäten</b> anpassen (= <b>Hell- und Dunkeladaptation</b>). Deshalb sehen wir auch in der Dämmerung oder in einer mondhellen Nacht noch etwas. <span class="src">Buch S. 43</span> <span class="src">PPT Auge, Folie 12</span></p>
+<ol>
+<li><b>Pupillenreflex</b>: Verengung der Pupille bei Helligkeit, Erweiterung bei Dunkelheit. Im Dunkeln gelangt so bis zu <b>80-mal mehr Licht</b> ins Auge als bei Sonnenschein.</li>
+<li><b>Stäbchen</b> werden bei zunehmender Dunkelheit <b>verstärkt aktiviert</b>: Sie bilden vermehrt <b>Rhodopsin</b> und steigern so ihre Lichtempfindlichkeit.</li>
+</ol>
+<span class="src">Buch S. 43</span> <span class="src">PPT Auge, Folie 12</span>
+<h4>Katzen als Dämmerungsjäger</h4>
+<p>Katzen kommen mit <b>6- bis 7-mal weniger Licht</b> aus als Menschen. Gründe: große, runde Pupille, hohe Dichte an Stäbchen und eine Kristallschicht im Auge (<b>Tapetum lucidum</b>), die das Licht reflektiert und die Sinneszellen ein zweites Mal beleuchtet. <span class="src">Buch S. 43, Randspalte</span></p>
+</div>
+
+<div class="sub" data-title="Fachbegriffe">
+<h3>Fachbegriffe</h3>
+<dl class="terms">
+<dt>Stäbchen</dt><dd>Lichtsinneszellen für Hell-Dunkel-Wahrnehmung; ca. 120 Mio; sehr lichtempfindlich. <span class="src">Buch S. 42</span></dd>
+<dt>Zapfen</dt><dd>Lichtsinneszellen für das Farbensehen; ca. 6 Mio; 3 Typen. <span class="src">Buch S. 42–43</span></dd>
+<dt>Pigmentzellen</dt><dd>Zellschicht der Netzhaut hinter den Lichtsinneszellen. <span class="src">Buch S. 42</span></dd>
+<dt>bipolare Zellen, Ganglienzellen</dt><dd>Nervenzellen der Netzhaut; die Axone der Ganglienzellen bilden den Sehnerv. <span class="src">Buch S. 42, Abb. 66</span></dd>
+<dt>Rhodopsin (Sehpurpur)</dt><dd>Sehfarbstoff aus Retinal und Opsin. <span class="src">Buch S. 42</span></dd>
+<dt>Retinal / Opsin</dt><dd>Pigmentmolekül / Membranprotein des Rhodopsins. <span class="src">Buch S. 42</span></dd>
+<dt>Sehkaskade</dt><dd>Reaktionskette, die vom Licht zum elektrischen Impuls führt. <span class="src">Buch S. 42</span></dd>
+<dt>Hyperpolarisation</dt><dd>Folge der geschlossenen Na⁺-Kanäle bei Licht. <span class="src">Buch S. 42</span></dd>
+<dt>Glutamat</dt><dd>Neurotransmitter, den Lichtsinneszellen im Dunkeln ständig ausschütten. <span class="src">Buch S. 42</span></dd>
+<dt>sichtbares Licht</dt><dd>Wellenlängen von 380 bis 780 nm. <span class="src">Buch S. 42</span></dd>
+<dt>additive Farbmischung</dt><dd>Mischen von Rot, Grün, Blau; gleiche Intensität ergibt Weiß. <span class="src">Buch S. 43</span></dd>
+<dt>Farbenblindheit</dt><dd>Ein, zwei oder alle drei Zapfentypen funktionieren nicht. <span class="src">Buch S. 43</span></dd>
+<dt>Farben-Sehschwäche</dt><dd>Ein Zapfentyp ist eingeschränkt, z. B. Rot-Grün-Sehschwäche. <span class="src">Buch S. 43</span></dd>
+<dt>Hell- und Dunkeladaptation</dt><dd>Anpassung an unterschiedliche Lichtintensitäten. <span class="src">Buch S. 43</span></dd>
+<dt>Pupillenreflex</dt><dd>Verengung/Erweiterung der Pupille bei Helligkeit/Dunkelheit. <span class="src">Buch S. 43</span></dd>
+</dl>
+</div>
+
+<div class="sub" data-title="Zusammenfassung">
+<h3>Das Wichtigste</h3>
+<ul>
+<li>Netzhaut: Lichtsinneszellen (<b>Stäbchen, Zapfen</b>), <b>Pigmentzellen</b>, Nervenzellen (<b>bipolare, Ganglien-, amakrine, Horizontalzellen</b>).</li>
+<li><b>Rhodopsin</b> = Retinal + Opsin. Licht spaltet Retinal ab → <b>Sehkaskade</b>.</li>
+<li><b>Dunkel</b>: Na⁺-Kanäle offen, Zelle leicht depolarisiert, <b>Glutamat</b> ständig ausgeschüttet (hemmt).</li>
+<li><b>Licht</b>: Na⁺-Kanäle zu → <b>Hyperpolarisation</b> → kein Glutamat → hemmende Synapsen zu → <b>Aktionspotenziale</b> in Ganglienzellen → Sehnerv → Gehirn.</li>
+<li><b>Stäbchen</b> (120 Mio): hell/dunkel, wenig Licht, Rand der Retina. <b>Zapfen</b> (6 Mio): Farben, viel Licht, 3 Typen (Blau, Grün, Rot), 380–780 nm.</li>
+<li><b>Additive Farbmischung</b>: R + G + B = Weiß.</li>
+<li><b>Farbenblindheit</b>: Zapfentyp(en) fallen aus. <b>Farben-Sehschwäche</b>: eingeschränkt (z. B. Rot-Grün).</li>
+<li><b>Adaptation</b>: Pupillenreflex (bis 80× mehr Licht) + mehr Rhodopsin in Stäbchen.</li>
+</ul>
+</div>
+
+<div class="sub" data-title="Wiederholung">
+<h3>Teste dich selbst</h3>
+<details class="qa"><summary>Welche Zelltypen kommen in der Netzhaut vor?</summary><div class="ans">Lichtsinneszellen (Stäbchen, Zapfen), Pigmentzellen und Nervenzellen (bipolare Zellen, Ganglienzellen, amakrine Zellen, Horizontalzellen). <span class="src">Buch S. 42</span></div></details>
+<details class="qa"><summary>Woraus besteht Rhodopsin?</summary><div class="ans">Aus dem Pigmentmolekül Retinal und dem Membranprotein Opsin. <span class="src">Buch S. 42</span></div></details>
+<details class="qa"><summary>Was passiert in einer Lichtsinneszelle im Dunkeln?</summary><div class="ans">Die Na⁺-Kanäle in den Außengliedern sind geöffnet, positive Ladungen strömen ein, die Zelle ist leicht depolarisiert und schüttet ständig Glutamat aus. <span class="src">Buch S. 42</span></div></details>
+<details class="qa"><summary>Beschreibe die Sehkaskade, wenn Licht auf eine Lichtsinneszelle fällt.</summary><div class="ans">Retinal absorbiert das Licht und spaltet sich von Opsin ab. Eine Reaktionskette schließt die Na⁺-Kanäle, es kommt zur Hyperpolarisation. Glutamat wird nicht mehr gebildet, die Ionenkanäle der hemmenden Synapsen der Horizontal- und bipolaren Zellen werden geschlossen, und in den Ganglienzellen werden Aktionspotenziale ausgelöst. Der Sehnerv leitet die Impulse ans Gehirn. <span class="src">Buch S. 42</span></div></details>
+<details class="qa"><summary>Vergleiche Stäbchen und Zapfen (Anzahl, Aufgabe, Lichtbedarf).</summary><div class="ans">Stäbchen: ca. 120 Mio, Hell-Dunkel-Wahrnehmung, brauchen wenig Licht. Zapfen: ca. 6 Mio, Farbensehen, brauchen viel Licht. <span class="src">Buch S. 42</span> <span class="src">PPT Auge, Folie 11</span></div></details>
+<details class="qa"><summary>Warum sehen wir in der Dämmerung keine Farben?</summary><div class="ans">Die Zapfen brauchen höhere Lichtintensitäten und werden im Dämmerlicht nicht mehr gereizt. Die Stäbchen liefern nur Hell-Dunkel-Informationen, daher erscheint alles in Grautönen. <span class="src">Buch S. 42</span></div></details>
+<details class="qa"><summary>Buch-Aufgabe: Warum ist es beim Gehen im Dunkeln von Vorteil, nicht geradeaus, sondern seitlich zu schauen?</summary><div class="ans">Am Rand der Retina liegen vor allem Stäbchen. Sie sind viel lichtempfindlicher als die Zapfen und ermöglichen es, in der Dämmerung Konturen wahrzunehmen. <span class="src">Buch S. 42</span></div></details>
+<details class="qa"><summary>Welcher Wellenlängenbereich ist sichtbares Licht?</summary><div class="ans">380 bis 780 nm. <span class="src">Buch S. 42</span> <span class="src">PPT Auge, Folie 11</span></div></details>
+<details class="qa"><summary>Was ist additive Farbmischung? Was ergibt Rot + Grün?</summary><div class="ans">Die drei Grundfarben Rot, Grün und Blau werden gemischt; bei gleicher Intensität entsteht Weiß. Rot + Grün ergibt Gelb. <span class="src">Buch S. 43</span></div></details>
+<details class="qa"><summary>Unterscheide Farbenblindheit und Farben-Sehschwäche.</summary><div class="ans">Farbenblindheit: Ein, zwei oder alle drei Zapfentypen funktionieren nicht, man sieht keine oder bestimmte Farben nicht. Farben-Sehschwäche: Ein Zapfentyp ist nur eingeschränkt funktionsfähig, z. B. Rot-Grün-Sehschwäche (Rot und Grün als Grau-/Braunstufen). <span class="src">Buch S. 43</span></div></details>
+<details class="qa"><summary>Durch welche zwei Vorgänge passt sich das Auge an Dunkelheit an?</summary><div class="ans">Pupillenreflex (Erweiterung der Pupille, bis zu 80-mal mehr Licht) und verstärkte Aktivierung der Stäbchen, die vermehrt Rhodopsin bilden. <span class="src">Buch S. 43</span> <span class="src">PPT Auge, Folie 12</span></div></details>
+</div>
+
+<div class="sub extras" data-title="Bilder & Randspalte (Buch)">
+<h3>Was sonst noch auf den Buchseiten steht</h3>
+<h4>Buch S. 42</h4>
+<ul>
+<li><span class="tag abb">Abb. 66</span> Bau der Netzhaut: Auge mit vergrößertem Ausschnitt; beschriftet sind Ganglienzelle, bipolare Zelle, amakrine Zelle, Horizontalzelle, Axone der Ganglienzellen, Stäbchen, Zapfen, Pigmentzelle, Außenglieder, Lichtsinneszellen, Glaskörper, Aderhaut, „zum Sehnerv“.</li>
+<li><span class="tag rand">Rand</span> Definitionen: amakrine Zellen, Horizontalzellen, Außenglieder (siehe „Bau der Netzhaut“).</li>
+<li><span class="tag wis">Wissen</span> Vögel sind die Meister im Sehen: Bei Greifvögeln liegen in der Netzhaut etwa <b>1 Mio. Lichtsinneszellen pro mm²</b>, mehr als bei allen anderen Tieren. Ein Geier kann so aus <b>2000 m</b> Höhe noch ein am Boden liegendes Aas sehen.</li>
+<li><span class="tag auf">Aufgabe</span> Zeitungsartikel: „Für den Aufbau von Rhodopsin benötigt der Körper Vitamin A.“ Dein Vater meint: „Deswegen hat meine Mutter immer darauf bestanden, dass ich viele Karotten esse.“ Erläutere die Aussage.
+<div class="zusatz"><div class="zl">💡 Zusatz (nicht aus den Unterlagen)</div>Karotten enthalten Beta-Carotin, eine Vorstufe von Vitamin A. Aus Vitamin A bildet der Körper das Retinal, also einen Teil des Rhodopsins. Ohne genug Vitamin A sieht man vor allem in der Dämmerung schlechter („Nachtblindheit“).</div></li>
+<li><span class="tag auf">Aufgabe</span> Begründe, warum es beim Gehen im Dunkeln von Vorteil ist, seitlich zu schauen (Antwort siehe Wiederholung).</li>
+</ul>
+<h4>Buch S. 43</h4>
+<ul>
+<li><span class="tag abb">Abb. 67</span> Absorptionskurven der drei Zapfen-Farbstoffe (Blauzapfen 445 nm, Grünzapfen 540 nm, Rotzapfen 565 nm; x-Achse 350–780 nm).</li>
+<li><span class="tag abb">Abb. 68</span> Drei Diaprojektoren mischen Blau, Grün und Rot. Gleiche Intensität ergibt Weiß; Rot + Grün = Gelb, Rot + Blau = Rosa, Grün + Blau = Türkis.</li>
+<li><span class="tag auf">Aufgabe</span> Beobachte bei einem nächtlichen Spaziergang deinen Farbeindruck der Umgebung, beschreibe ihn und erläutere die Ursache.</li>
+<li><span class="tag wis">Wissen</span> Farbensehen bei Tieren (siehe „Farbensehen“).</li>
+<li><span class="tag wis">Wissen</span> Katzen als Dämmerungsjäger, Tapetum lucidum (siehe „Hell-/Dunkeladaptation“), mit Foto einer Katze.</li>
+</ul>
+<h4>PPT Auge</h4>
+<ul>
+<li><span class="tag abb">Folie 9–10</span> Netzhaut-Schema mit Glutamat, Na⁺ und „Hemmung der Synapse“; bei Aktivierung sind diese durchgestrichen, Licht trifft auf Rhodopsin (Opsin + Retinal), Blitz an der Ganglienzelle.</li>
+<li><span class="tag abb">Folie 12</span> Fotos der Katzenpupille wie Buch Abb. 63.</li>
+</ul>
+</div>
+</section>
+
+<!-- ================= THEMA 5: RÄUMLICHES & ZEITLICHES SEHEN ================= -->
+<section class="topic" data-title="Räumlich & zeitlich sehen" data-group="Auge" data-icon="🦅" data-color="#15803d" data-src="Buch S. 43–44 · PPT Auge, Folie 13–14">
+
+<div class="sub" data-title="Überblick">
+<h3>Worum geht es?</h3>
+<p>Wie ein Tier seine Umgebung wahrnimmt, hängt auch von der <b>Lage der Augen</b> ab. Frontal liegende Augen ermöglichen <b>räumliches (dreidimensionales) Sehen</b>; seitlich liegende Augen ein <b>großes Gesichtsfeld</b> bis 360°. <span class="src">Buch S. 43–44</span></p>
+<p>Wichtig ist auch das <b>zeitliche Auflösungsvermögen</b>: wie viele Einzelbilder pro Sekunde ein Auge wahrnehmen kann. <span class="src">Buch S. 44</span></p>
+<p>Erst das <b>visuelle System</b> aus Augen, Sehnerven und Gehirn macht das Sehen leistungsfähig. Manchmal wertet das Gehirn aber falsch aus: <b>optische Täuschungen</b>. <span class="src">Buch S. 44</span></p>
+</div>
+
+<div class="sub" data-title="Räumliches Sehen">
+<h3>Räumliches Sehen</h3>
+<p>Nicht nur Funktion und Aufbau, auch die <b>Lage der Sehorgane</b> bestimmt, wie Mensch und Tier ihre Umgebung wahrnehmen. <span class="src">Buch S. 43</span></p>
+<div class="two">
+<div class="merke" style="margin:0"><div class="ml">Augen vorne (frontal)</div>
+<b>Raubtiere</b> (z. B. Luchs) und <b>Greifvögel</b> (z. B. Adler): Gesichtsfeld von <b>180°</b>, Augen wie beim Menschen <b>frontal</b>. Die <b>Sehfelder überlappen</b> sich, das Objekt wird von zwei Seiten betrachtet. Das Gehirn erstellt aus den zweidimensionalen Bildern beider Augen ein <b>dreidimensionales Bild</b> = <b>räumliches Sehen</b>.<br>
+Beispiel: Ein <b>Löwe</b> entdeckt eine Antilope noch in <b>1,5 km</b> Entfernung und schätzt den Abstand anhand der abgeschätzten Größe der Beute ab. <span class="src">Buch S. 43–44</span></div>
+<div class="merke" style="margin:0"><div class="ml">Augen seitlich</div>
+<b>Hasen</b> und <b>Gazellen</b>: Distanzmessung und Dreidimensionalität sind unwesentlich. Sie müssen jeden anschleichenden Feind <b>sofort erkennen</b>. Ihre Augen sitzen deshalb <b>seitlich</b> am Kopf, so können sie einen Radius von <b>360°</b> überwachen. <span class="src">Buch S. 44</span></div>
+</div>
+<h4>Gesichtsfeld Mensch und Pferd</h4>
+<figure class="schema">
+<div class="two">
+<svg id="gfMensch" viewBox="0 0 220 230"></svg>
+<svg id="gfPferd" viewBox="0 0 220 230"></svg>
+</div>
+<figcaption><span style="color:#3b6fb6">■</span> dreidimensionales Sehen · <span style="color:#b9d3f0">■</span> zweidimensionales Sehen · <span style="color:#999">■</span> Schattenzone (nicht sichtbar). Selbst gezeichnet nach PPT Auge, Folie 13.</figcaption>
+</figure>
+<div class="tw"><table>
+<tr><th></th><th>dreidimensional</th><th>zweidimensional</th></tr>
+<tr><td><b>Mensch</b></td><td>120°</td><td>je 40° links und rechts</td></tr>
+<tr><td><b>Pferd</b></td><td>60°</td><td>je 135° links und rechts</td></tr>
+</table></div>
+<span class="src">PPT Auge, Folie 13</span>
+<div class="zusatz"><div class="zl">💡 Zusatz (nicht aus den Unterlagen)</div>
+Rechnet man die PPT-Werte zusammen, sieht der Mensch insgesamt etwa 120° + 2 · 40° = <b>200°</b>, das Pferd 60° + 2 · 135° = <b>330°</b>. Das Pferd als Fluchttier sieht also fast rundherum, aber nur einen kleinen Bereich räumlich.</div>
+<div class="versuch"><div class="vl">🔬 Versuch aus dem Buch: Räumliches Sehen</div>
+<b>Material:</b> Bleistift<br>
+<b>Durchführung:</b> Die Versuchsperson schließt <b>ein Auge</b> und versucht, mit abgewinkeltem Arm von der Seite kommend die Spitze eines Bleistifts, den die Versuchsleiterin / der Versuchsleiter in der Hand hält, mit der Zeigefingerkuppe zu berühren. Notiere die Trefferquote bei fünf Versuchen.<br>
+<b>Aufgabe:</b> Begründe, warum es schwierig ist, die Spitze mit nur einem offenen Auge zu treffen. <span class="src">Buch S. 44</span></div>
+</div>
+
+<div class="sub" data-title="Zeitliche Auflösung">
+<h3>Zeitliches Auflösungsvermögen</h3>
+<p>Auch das zeitliche Auflösungsvermögen ist für die Sehleistung wichtig: Wie viele <b>Einzelbilder pro Sekunde</b> können wahrgenommen werden? <span class="src">Buch S. 44</span></p>
+<div class="tw"><table>
+<tr><th>Lebewesen</th><th>Bilder pro Sekunde</th><th>Bemerkung</th></tr>
+<tr><td><b>Mensch</b></td><td>20–25</td><td>reicht, um einen <b>Film</b> wahrzunehmen</td></tr>
+<tr><td><b>Greifvogel</b></td><td>bis zu 150</td><td>nötig, um bei <b>Sturzflügen</b> mit bis zu <b>200 km/h</b> die Bewegungen der Beute scharf zu sehen</td></tr>
+<tr><td><b>Fliege</b></td><td>bis zu 300</td><td>unter optimalen Lichtbedingungen; wichtig im schnellen Flug</td></tr>
+<tr><td><b>Libelle</b></td><td>über 300</td><td>siehe Komplexauge <span class="src">Buch S. 39</span></td></tr>
+</table></div>
+<span class="src">Buch S. 44</span> <span class="src">PPT Auge, Folie 14</span>
+<div class="merke"><div class="ml">Merke</div><b>Je mehr Bilder pro Sekunde, desto reaktionsschneller.</b> <span class="src">PPT Auge, Folie 14</span><br>
+Die Fliege reagiert extrem schnell (im <b>Millisekundenbereich</b>). Das merkt man, wenn man versucht, eine Fliege mit der bloßen Hand zu fangen. <span class="src">Buch S. 44</span></div>
+<div class="zusatz"><div class="zl">💡 Zusatz (nicht aus den Unterlagen)</div>
+Für eine Fliege wirkt deine Hand wie in Zeitlupe: Sie sieht pro Sekunde mehr als zehnmal so viele Einzelbilder wie du.</div>
+</div>
+
+<div class="sub" data-title="Visuelles System">
+<h3>Das visuelle System</h3>
+<p>Beim Menschen bilden <b>Augen, Sehnerven, Zwischenhirn</b> und <b>Sehrinde des Großhirns</b> das <b>visuelle System</b>. Nur mithilfe aller dieser Strukturen arbeitet der optische Apparat leistungsfähig: <span class="src">Buch S. 44</span></p>
+<ul>
+<li><b>Bewegungen</b> werden registriert,</li>
+<li>ein <b>3D-Bild</b> der Umgebung wird erzeugt,</li>
+<li>mehr als <b>10⁶ (eine Million)</b> verschiedene <b>Farbtöne</b> werden wahrgenommen,</li>
+<li><b>Distanzen</b> werden abgeschätzt.</li>
+</ul>
+<div class="hint"><div class="hl">📝 Hinweis zum Scan</div>Im Scan steht „mehr als 106 verschiedene Farbtöne“. Gemeint ist 10⁶ (= 1 Million); die Hochstellung ist beim Kopieren verloren gegangen. <span class="src">Buch S. 44</span></div>
+<p>Bilder der Umgebung werden also nicht nur <b>gesehen</b>, sondern auch <b>ausgewertet</b>. Das Gehirn ergänzt dabei auch: <span class="src">Buch S. 44, Abb. 70</span></p>
+<ul>
+<li>Bei Viertelkreisen und Winkeln „sieht“ man <b>Quadrate</b>: Das Gehirn ergänzt trotz fehlender Linien das Bild zu vollständigen Quadraten.</li>
+<li>Bei einem Feld aus Kugeln „sieht“ man ein <b>X</b>: Das Gehirn erstellt es aus den Kugeln, die auf der Oberseite hell sind.</li>
+</ul>
+<h3>Optische Täuschung</h3>
+<p>Manchmal wertet das Gehirn optische Informationen <b>falsch</b> aus, und man erliegt einer <b>optischen Täuschung</b>. Beispiel Abb. 71: Zwei rote Striche in einem Raum wirken unterschiedlich lang, sind aber <b>gleich lang</b>. <span class="src">Buch S. 44, Abb. 71</span></p>
+<p>Auch der <b>blinde Fleck</b> wird vom Großhirn ergänzt (siehe Thema „Aufbau des Auges“). <span class="src">Buch S. 39</span></p>
+</div>
+
+<div class="sub" data-title="Zusammenfassung">
+<h3>Das Wichtigste</h3>
+<ul>
+<li><b>Frontale Augen</b> (Raubtiere, Greifvögel, Mensch): Sehfelder überlappen → Gehirn macht aus zwei 2D-Bildern ein <b>3D-Bild</b> (räumliches Sehen, Entfernungen schätzen).</li>
+<li><b>Seitliche Augen</b> (Hase, Gazelle): Rundumblick bis <b>360°</b>, um Feinde sofort zu erkennen.</li>
+<li>PPT: Mensch 120° 3D + je 40° 2D; Pferd 60° 3D + je 135° 2D.</li>
+<li><b>Zeitliche Auflösung</b>: Mensch 20–25, Greifvogel 150, Fliege 300 Bilder/s. Je mehr Bilder, desto reaktionsschneller.</li>
+<li><b>Visuelles System</b> = Augen + Sehnerven + Zwischenhirn + Sehrinde des Großhirns; Bilder werden ausgewertet (und manchmal falsch: optische Täuschung).</li>
+</ul>
+</div>
+
+<div class="sub" data-title="Wiederholung">
+<h3>Teste dich selbst</h3>
+<details class="qa"><summary>Wie entsteht räumliches Sehen?</summary><div class="ans">Bei frontal angeordneten Augen überlappen sich die Sehfelder beider Augen. Das Objekt wird von zwei Seiten betrachtet, und das Gehirn erstellt aus den zweidimensionalen Bildern beider Augen ein dreidimensionales Bild. <span class="src">Buch S. 43</span></div></details>
+<details class="qa"><summary>Warum haben Hasen ihre Augen seitlich am Kopf?</summary><div class="ans">Für sie sind Distanzmessung und Dreidimensionalität unwesentlich. Sie müssen jeden anschleichenden Feind sofort erkennen und können so einen Radius von 360° überwachen. <span class="src">Buch S. 44</span></div></details>
+<details class="qa"><summary>Wie groß ist laut PPT der Bereich des dreidimensionalen Sehens bei Mensch und Pferd?</summary><div class="ans">Mensch 120°, Pferd 60°. <span class="src">PPT Auge, Folie 13</span></div></details>
+<details class="qa"><summary>Wie viele Bilder pro Sekunde nehmen Mensch, Greifvogel und Fliege wahr?</summary><div class="ans">Mensch 20–25, Greifvogel bis zu 150, Fliege bis zu 300. <span class="src">Buch S. 44</span> <span class="src">PPT Auge, Folie 14</span></div></details>
+<details class="qa"><summary>Warum ist es so schwer, eine Fliege mit der Hand zu fangen?</summary><div class="ans">Das Auge der Fliege nimmt bis zu 300 Einzelbilder pro Sekunde wahr; daher ihre extrem hohe Reaktionsgeschwindigkeit im Millisekundenbereich. Je mehr Bilder, desto reaktionsschneller. <span class="src">Buch S. 44</span> <span class="src">PPT Auge, Folie 14</span></div></details>
+<details class="qa"><summary>Aus welchen Strukturen besteht das visuelle System des Menschen?</summary><div class="ans">Augen, Sehnerven, Zwischenhirn und Sehrinde des Großhirns. <span class="src">Buch S. 44</span></div></details>
+<details class="qa"><summary>Was ist eine optische Täuschung?</summary><div class="ans">Das Gehirn wertet optische Informationen falsch aus, z. B. wirken zwei gleich lange Striche unterschiedlich lang. <span class="src">Buch S. 44</span></div></details>
+</div>
+
+<div class="sub extras" data-title="Bilder & Randspalte (Buch)">
+<h3>Was sonst noch auf den Buchseiten steht</h3>
+<h4>Buch S. 44</h4>
+<ul>
+<li><span class="tag vs">Versuch</span> Räumliches Sehen mit Bleistift (siehe Unter-Tab „Räumliches Sehen“).</li>
+<li><span class="tag wis">Wissen</span> Was haben Chamäleons und Seepferdchen gemeinsam? Beide können ihre Augen <b>unabhängig voneinander</b> bewegen.</li>
+<li><span class="tag abb">Abb. 69</span> Adler im Sturzflug.</li>
+<li><span class="tag auf">Aufgabe</span> In den 1970er-Jahren machte die amerikanische Küstenwache Tauben beim Projekt „Sea Hunt“ zu Lebensrettern: In Behältern an der Unterseite eines Rettungshubschraubers sollten sie auf eine Alarmtaste picken, sobald sie einen roten oder gelben Punkt im Wasser sahen. Nenne Gründe, die für Tauben gesprochen haben.</li>
+<li><span class="tag abb">Abb. 70</span> Das Gehirn wertet Bilder aus: „Quadrate?“ (Gehirn ergänzt fehlende Linien) und „Ein X?“ (aus Kugeln, die oben hell sind). Hinweis: Die Bildunterschrift ist im Scan durch einen Button abgeschnitten.</li>
+<li><span class="tag abb">Abb. 71</span> Optische Täuschung: Ist der rechte oder der linke rote Strich länger? Beide sind gleich lang, das Gehirn interpretiert die Information falsch.</li>
+</ul>
+<h4>Buch S. 43 (unten)</h4>
+<ul><li>Der Abschnitt „Räumliches Sehen“ beginnt hier (Raubtiere, Greifvögel, 180°).</li></ul>
+</div>
+</section>
+
+<!-- ================= THEMA 6: AUFBAU DES OHRS ================= -->
+<section class="topic" data-title="Aufbau des Ohrs" data-group="Ohr" data-icon="👂" data-color="#c2410c" data-src="Buch S. 45–46 · PPT Ohr, Folie 2–6">
+
+<div class="sub" data-title="Überblick">
+<h3>Worum geht es?</h3>
+<p>Das Ohr ist das <b>empfindlichste Sinnesorgan der Säugetiere</b>. Es ist schon sehr früh in der Entwicklung voll funktionstüchtig: Ein ungeborenes Kind hört schon mit <b>acht Wochen</b> im Mutterleib Geräusche. <span class="src">Buch S. 45</span></p>
+<p>Beim Menschen wird das Ohr in <b>drei Bereiche</b> gegliedert: <b>Außenohr</b>, <b>Mittelohr</b> und <b>Innenohr</b>. <span class="src">Buch S. 45</span> <span class="src">PPT Ohr, Folie 3</span></p>
+<p>Im Innenohr liegt die <b>Gehörschnecke</b> mit dem eigentlichen Hörorgan. <span class="src">Buch S. 46</span></p>
+<div class="hint"><div class="hl">📝 Hinweis</div>Den <b>Dreh- und Lagesinn</b> (Bogengänge, Vorhofsäckchen) habe ich auf deinen Wunsch weggelassen. Er kommt hier nur kurz beim Innenohr vor.</div>
+</div>
+
+<div class="sub" data-title="Allgemeine Fakten">
+<h3>Allgemeine Fakten</h3>
+<ul>
+<li>Nur <b>Wirbeltiere</b> und einige <b>Insekten</b> haben Hörorgane.</li>
+<li>Die <b>Form der Ohren</b> folgt der jeweiligen <b>Funktion</b>.</li>
+<li>Über <b>1,1 Milliarden</b> Menschen weltweit sind von einem <b>Hörverlust</b> betroffen (<b>16 %</b> der Weltbevölkerung).</li>
+<li>Nur <b>⅓</b> der hörgeschädigten Menschen sind im Rentenalter; Betroffene werden <b>immer jünger</b> (Grund: zu lauter Musikkonsum, z. B. mit AirPods).</li>
+<li><b>3–4 von 1000</b> Neugeborenen kommen mit beeinträchtigtem Gehör zur Welt.</li>
+<li>Der <b>Ohrabdruck</b> wird in der <b>Kriminalistik</b> verwendet (ähnlich wie der Fingerabdruck).</li>
+</ul>
+<span class="src">PPT Ohr, Folie 2</span>
+<h3>Stammesgeschichte des Ohrs</h3>
+<p>Ursprünglich diente das Ohr im Laufe der <b>Stammesgeschichte</b> der Wirbeltiere dazu, die <b>Lage des Körpers im Raum</b> festzustellen und <b>Drehbewegungen</b> wahrzunehmen. Diese Aufgaben erfüllt es auch heute noch. Erst später kam die Fähigkeit dazu, <b>Schallwellen wahrzunehmen</b> und zu hören. Dafür entwickelte sich bei den Säugetieren ein Hörorgan, gegliedert in ein <b>inneres, mittleres und äußeres Ohr</b>. <span class="src">Buch S. 45</span></p>
+<p><b>Stammesgeschichte</b> (Phylogenese; griech. <i>phylon</i> = Stamm, <i>genesis</i> = Ursprung) bezeichnet die Entwicklung der Lebewesen im Verlauf der Erdgeschichte. <span class="src">Buch S. 45, Randspalte</span></p>
+</div>
+
+<div class="sub" data-title="Außen-, Mittel-, Innenohr">
+<h3>Die drei Bereiche des Ohrs</h3>
+<div class="tw"><table>
+<tr><th>Bereich</th><th>Buch</th><th>PPT</th></tr>
+<tr><td><b>Außenohr</b></td><td><b>Ohrmuschel</b> und <b>äußerer Gehörgang</b> <span class="src">Buch S. 45</span></td><td><b>Ohrmuschel</b>: knorpelig<br><b>Gehörgang</b>: endet beim Trommelfell; Ohrenschmalzdrüsen, Haare <span class="src">PPT Ohr, Folie 4</span></td></tr>
+<tr><td><b>Mittelohr</b></td><td><b>Trommelfell</b> und <b>Gehörknöchelchen</b> (Hammer, Amboss, Steigbügel) <span class="src">Buch S. 45</span></td><td><b>Gehörknöchelchen</b>: Signalverstärkung<br><b>Paukenhöhle</b>: mit Luft gefüllt<br><b>Ohrtrompete</b> (eustachische Röhre): Verbindung Ohr – Nasen-Rachenraum; Druckausgleich <span class="src">PPT Ohr, Folie 5</span></td></tr>
+<tr><td><b>Innenohr</b></td><td><b>Gehörschnecke</b>, <b>Labyrinth</b> und <b>Vorhofsäckchen</b> <span class="src">Buch S. 45</span></td><td><b>Schnecke</b>: knöchern → Hörsinn<br><b>Labyrinth</b>: knöchern, häutig → Bogengänge (Drehsinn), Vorhofsäckchen (Lagesinn) <span class="src">PPT Ohr, Folie 6</span></td></tr>
+</table></div>
+<p>Die Gehörknöchelchen sind die <b>drei kleinsten Knochen</b> des menschlichen Körpers. <span class="src">PPT Ohr, Folie 5 (Bildtitel)</span></p>
+
+<div class="diff"><div class="dl">⚖️ Buch und PPT: Was ist das Labyrinth?</div>
+<b>Buch:</b> Das Innenohr besteht aus der Gehörschnecke, den <b>drei Bogengängen (= Labyrinth)</b> und den Vorhofsäckchen (oberes und unteres Bläschen). Labyrinth = nur die Bogengänge. <span class="src">Buch S. 46</span><br>
+<b>PPT:</b> Labyrinth (knöchern, häutig) mit <b>Bogengängen</b> (Drehsinn) <b>und Vorhofsäckchen</b> (Lagesinn). Labyrinth = Bogengänge + Vorhofsäckchen. <span class="src">PPT Ohr, Folie 6</span></div>
+
+<div class="diff"><div class="dl">⚖️ Buch und PPT: Wohin führt die Ohrtrompete?</div>
+<b>Buch:</b> Die eustachische Röhre (Ohrtrompete) verbindet <b>Mittelohr und Mundhöhle</b>. Der Druck im Mittelohr wird an den Druck des <b>Nasenrachenraums</b> angepasst. <span class="src">Buch S. 46</span><br>
+<b>PPT:</b> Verbindung <b>Ohr – Nasen-Rachenraum</b>; Druckausgleich. <span class="src">PPT Ohr, Folie 5</span></div>
+
+<h3>Ohrtrompete und Druckausgleich</h3>
+<ul>
+<li>Der Druck im Mittelohr wird an den Druck des Nasenrachenraums und damit an den <b>Luftdruck</b> angepasst.</li>
+<li>Der Ausgleich findet vor allem beim <b>Schlucken</b> und <b>Gähnen</b> statt.</li>
+<li>Ohne Druckausgleich würde sich das <b>Trommelfell schmerzhaft wölben</b>.</li>
+<li>Über die Ohrtrompete können auch <b>Flüssigkeiten</b> aus dem Mittelohr abgeleitet werden.</li>
+</ul>
+<span class="src">Buch S. 46</span>
+<div class="zusatz"><div class="zl">💡 Zusatz (nicht aus den Unterlagen)</div>
+Das kennst du vom Fliegen oder von Bergfahrten: Die Ohren „gehen zu“. Schlucken oder Gähnen öffnet die Ohrtrompete kurz, und es macht „plopp“. Dann ist der Druck ausgeglichen.</div>
+</div>
+
+<div class="sub" data-title="Gehörschnecke">
+<h3>Die Gehörschnecke</h3>
+<p>Die Gehörschnecke dient dem <b>Hörvorgang</b>. Bogengänge und Vorhofsäckchen sind für den Dreh- und Raumlagesinn wichtig. <span class="src">Buch S. 46</span></p>
+<ul>
+<li>Sie ist ein <b>langer Schlauch</b>, der wegen seiner Länge wie ein <b>Schneckenhaus aufgerollt</b> in der Ohrkapsel liegt.</li>
+<li>Der Schlauch ist mit einer <b>trägen Flüssigkeit</b> gefüllt (= <b>Ohrlymphe</b>).</li>
+<li>Er ist in <b>drei Gänge</b> unterteilt: <b>Vorhofgang</b>, <b>Paukengang</b> und <b>Schneckengang</b>.</li>
+<li><b>Vorhof- und Paukengang</b> sind die beiden <b>größeren</b> Gänge. Sie sind an der <b>Spitze der Schnecke</b> miteinander verbunden.</li>
+<li>Zwischen ihnen liegt der kleinere <b>Schneckengang</b>. Darin liegt das eigentliche Hörorgan, das <b>Cortische Organ</b>.</li>
+</ul>
+<span class="src">Buch S. 46</span>
+<figure class="schema">
+<svg viewBox="0 0 420 150" role="img" aria-label="Schema Querschnitt der Gehörschnecke">
+  <rect x="10" y="10" width="400" height="130" rx="14" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>
+  <rect x="20" y="18" width="380" height="42" rx="8" fill="#bfdbfe"/><text x="210" y="44" text-anchor="middle" font-size="15" font-weight="700">Vorhofgang</text>
+  <rect x="20" y="64" width="380" height="24" rx="6" fill="#fde68a"/><text x="210" y="81" text-anchor="middle" font-size="13">Schneckengang mit Cortischem Organ</text>
+  <rect x="20" y="92" width="380" height="40" rx="8" fill="#bbf7d0"/><text x="210" y="117" text-anchor="middle" font-size="15" font-weight="700">Paukengang</text>
+</svg>
+<figcaption>Stark vereinfachtes, selbst gezeichnetes Schema der drei Gänge (nach Buch S. 46 und Abb. 72b). Vorhof- und Paukengang sind an der Schneckenspitze verbunden.</figcaption>
+</figure>
+<p><b>Trägheit</b> bezeichnet das Bestreben von physikalischen Körpern, in ihrem Bewegungszustand zu verharren, solange keine äußeren Kräfte oder Drehmomente auf sie einwirken. <span class="src">Buch S. 46, Randspalte</span></p>
+<div class="hint"><div class="hl">📝 Paukengang statt „Posaunengang“</div>In der PPT steht „Posaunengang“ <span class="src">PPT Ohr, Folie 8</span>. Das ist ein Tippfehler. Richtig ist <b>Paukengang</b> (wie im Buch und in der Abbildung der PPT).</div>
+</div>
+
+<div class="sub" data-title="Fachbegriffe">
+<h3>Fachbegriffe</h3>
+<dl class="terms">
+<dt>Außenohr</dt><dd>Ohrmuschel (knorpelig) und äußerer Gehörgang. <span class="src">Buch S. 45</span> <span class="src">PPT Ohr, Folie 4</span></dd>
+<dt>Gehörgang</dt><dd>Endet beim Trommelfell; enthält Ohrenschmalzdrüsen und Haare. <span class="src">PPT Ohr, Folie 4</span></dd>
+<dt>Trommelfell</dt><dd>Dünnes Häutchen, das den äußeren Gehörgang nach innen abschließt. <span class="src">Buch S. 45</span></dd>
+<dt>Gehörknöchelchen</dt><dd>Hammer, Amboss, Steigbügel; verstärken die Schwingung (Signalverstärkung). <span class="src">Buch S. 45</span> <span class="src">PPT Ohr, Folie 5</span></dd>
+<dt>Paukenhöhle</dt><dd>Mit Luft gefüllter Raum des Mittelohrs. <span class="src">PPT Ohr, Folie 5</span></dd>
+<dt>Ohrtrompete (eustachische Röhre)</dt><dd>Verbindung Mittelohr – Mund-/Nasenrachenraum; Druckausgleich. <span class="src">Buch S. 46</span> <span class="src">PPT Ohr, Folie 5</span></dd>
+<dt>Innenohr</dt><dd>Gehörschnecke, Labyrinth (Bogengänge), Vorhofsäckchen. <span class="src">Buch S. 45–46</span></dd>
+<dt>Gehörschnecke</dt><dd>Aufgerollter, mit Ohrlymphe gefüllter Schlauch mit drei Gängen; dient dem Hören. <span class="src">Buch S. 46</span></dd>
+<dt>Ohrlymphe</dt><dd>Träge Flüssigkeit in der Gehörschnecke. <span class="src">Buch S. 46</span></dd>
+<dt>Vorhofgang, Paukengang, Schneckengang</dt><dd>Die drei Gänge der Gehörschnecke. <span class="src">Buch S. 46</span></dd>
+<dt>Cortisches Organ</dt><dd>Eigentliches Hörorgan im Schneckengang. <span class="src">Buch S. 46</span></dd>
+<dt>Stammesgeschichte (Phylogenese)</dt><dd>Entwicklung der Lebewesen im Verlauf der Erdgeschichte. <span class="src">Buch S. 45</span></dd>
+<dt>Trägheit</dt><dd>Bestreben von Körpern, im Bewegungszustand zu verharren, solange keine äußeren Kräfte wirken. <span class="src">Buch S. 46</span></dd>
+</dl>
+</div>
+
+<div class="sub" data-title="Zusammenfassung">
+<h3>Das Wichtigste</h3>
+<ul>
+<li>Ohr = empfindlichstes Sinnesorgan der Säugetiere; ursprünglich für Lage- und Drehsinn, später kam das Hören dazu.</li>
+<li><b>Außenohr</b>: Ohrmuschel (knorpelig), Gehörgang (bis zum Trommelfell).</li>
+<li><b>Mittelohr</b>: Trommelfell, Gehörknöchelchen (<b>Hammer, Amboss, Steigbügel</b>; Verstärkung), Paukenhöhle (Luft), <b>Ohrtrompete</b> (Druckausgleich beim Schlucken/Gähnen).</li>
+<li><b>Innenohr</b>: <b>Gehörschnecke</b> (Hören), Bogengänge und Vorhofsäckchen (Dreh- und Lagesinn).</li>
+<li>Gehörschnecke: Schlauch mit <b>Ohrlymphe</b>; <b>Vorhofgang</b> und <b>Paukengang</b> (an der Spitze verbunden), dazwischen <b>Schneckengang</b> mit <b>Cortischem Organ</b>.</li>
+<li>Über 1,1 Mrd. Menschen haben Hörverlust (16 %); Betroffene werden jünger (laute Musik).</li>
+</ul>
+</div>
+
+<div class="sub" data-title="Wiederholung">
+<h3>Teste dich selbst</h3>
+<details class="qa"><summary>Welche Tiere haben Hörorgane?</summary><div class="ans">Nur Wirbeltiere und einige Insekten. <span class="src">PPT Ohr, Folie 2</span></div></details>
+<details class="qa"><summary>Wozu diente das Ohr ursprünglich in der Stammesgeschichte?</summary><div class="ans">Um die Lage des Körpers im Raum festzustellen und Drehbewegungen wahrzunehmen. Das Hören kam erst später dazu. <span class="src">Buch S. 45</span></div></details>
+<details class="qa"><summary>Nenne die drei Bereiche des Ohrs und ihre Bestandteile.</summary><div class="ans">Außenohr: Ohrmuschel, äußerer Gehörgang. Mittelohr: Trommelfell, Gehörknöchelchen (Hammer, Amboss, Steigbügel), Paukenhöhle, Ohrtrompete. Innenohr: Gehörschnecke, Labyrinth, Vorhofsäckchen. <span class="src">Buch S. 45</span> <span class="src">PPT Ohr, Folie 4–6</span></div></details>
+<details class="qa"><summary>Welche Aufgabe haben die Gehörknöchelchen?</summary><div class="ans">Sie übertragen die Schwingungen des Trommelfells zum ovalen Fenster und verstärken sie durch Hebelkräfte um das 20-Fache (Signalverstärkung). <span class="src">Buch S. 45</span> <span class="src">PPT Ohr, Folie 5</span></div></details>
+<details class="qa"><summary>Welche Aufgaben hat die Ohrtrompete?</summary><div class="ans">Sie verbindet das Mittelohr mit dem Mund- bzw. Nasenrachenraum und sorgt für den Druckausgleich (vor allem beim Schlucken und Gähnen). Außerdem können Flüssigkeiten aus dem Mittelohr abgeleitet werden. Ohne Druckausgleich würde sich das Trommelfell schmerzhaft wölben. <span class="src">Buch S. 46</span> <span class="src">PPT Ohr, Folie 5</span></div></details>
+<details class="qa"><summary>Beschreibe den Bau der Gehörschnecke.</summary><div class="ans">Ein langer, wie ein Schneckenhaus aufgerollter Schlauch, gefüllt mit träger Ohrlymphe. Er ist in Vorhofgang, Paukengang und Schneckengang unterteilt. Vorhof- und Paukengang sind an der Spitze verbunden; dazwischen liegt der Schneckengang mit dem Cortischen Organ. <span class="src">Buch S. 46</span></div></details>
+<details class="qa"><summary>Wie viele Menschen weltweit sind von Hörverlust betroffen?</summary><div class="ans">Über 1,1 Milliarden (16 % der Weltbevölkerung). <span class="src">PPT Ohr, Folie 2</span></div></details>
+</div>
+
+<div class="sub extras" data-title="Bilder & Randspalte (Buch)">
+<h3>Was sonst noch auf den Buchseiten steht</h3>
+<h4>Buch S. 45</h4>
+<ul>
+<li><span class="tag rand">Rand</span> Stammesgeschichte bzw. Phylogenese (altgriech. <i>phylon</i> = Stamm; <i>genesis</i> = Ursprung): Entwicklung der Lebewesen im Verlauf der Erdgeschichte.</li>
+<li><span class="tag abb">Abb. 72</span> Der Aufbau des menschlichen Ohres. a) Übersicht mit Ohrmuschel, Gehörgang, Trommelfell, Hammer, Amboss, Steigbügel, 3 Bogengänge, Vorhofgang, Schneckengang, Paukengang, Hörnerv, rundes und ovales Fenster, oberes und unteres Bläschen, Ohrtrompete; Einteilung Außenohr / Mittelohr / Innenohr. Der blaue Pfeil zeigt die Richtung der Schallwellen, die schwarzen Pfeile die Richtung der Flüssigkeitsbewegungen. b) Querschnitt durch die Gehörschnecke (Vorhofgang, Schneckengang, Paukengang, Hörnerv, Knochen). c) Das Cortische Organ (Deckmembran, innere und äußere Haarsinneszelle, Basilarmembran).</li>
+<li><span class="tag auf">Aufgabe</span> Entwickle einen Versuch, mit dem du die Funktion der Ohrmuschel untersuchen kannst.</li>
+</ul>
+<h4>Buch S. 46</h4>
+<ul>
+<li><span class="tag rand">Rand</span> Trägheit (Definition, siehe „Gehörschnecke“).</li>
+<li><span class="tag vs">Versuch</span> Presse vorsichtig Luft vom Mund in den Nasenraum, während du dir die Nase zuhältst. Beobachte deine körperlichen Veränderungen, beschreibe sie und erläutere deren Ursachen.</li>
+</ul>
+<h4>PPT Ohr</h4>
+<ul>
+<li><span class="tag abb">Folie 1</span> Titelfolie mit Fotos verschiedener Ohren (Elefant, Kudu, Mensch, Fledermaus), passend zu „Die Form der Ohren folgt der Funktion“.</li>
+<li><span class="tag abb">Folie 3–6</span> Schemata: Übersicht (äußeres Ohr, Mittelohr, Innenohr, Gleichgewichtsorgan, eustachische Röhre), Außenohr, Mittelohr („Die 3 kleinsten Knochen des menschlichen Körpers“), Innenohr (Bogengänge, Hörnerv, Schnecke/Cochlea).</li>
+</ul>
+</div>
+</section>
+
+<!-- ================= THEMA 7: HÖRVORGANG ================= -->
+<section class="topic" data-title="Hörvorgang" data-group="Ohr" data-icon="🔊" data-color="#b91c1c" data-src="Buch S. 45–47 · PPT Ohr, Folie 7–9">
+
+<div class="sub" data-title="Überblick">
+<h3>Worum geht es?</h3>
+<p>Schall versetzt die Luft in Schwingung. Diese Schwingungen werden über <b>Ohrmuschel, Gehörgang, Trommelfell</b> und <b>Gehörknöchelchen</b> bis zum <b>ovalen Fenster</b> geleitet und dabei verstärkt. <span class="src">Buch S. 45</span></p>
+<p>In der flüssigkeitsgefüllten <b>Gehörschnecke</b> laufen die Schwingungen als Wellen weiter. Im <b>Cortischen Organ</b> werden <b>Haarsinneszellen</b> ausgelenkt, und es entsteht ein <b>elektrischer Impuls</b>, der über den <b>Hörnerv</b> ins Gehirn geht. <span class="src">Buch S. 46</span></p>
+<p>Wo die Basilarmembran schwingt, hängt von der <b>Tonhöhe</b> ab. <span class="src">Buch S. 47</span></p>
+</div>
+
+<div class="sub" data-title="Weg des Schalls">
+<h3>Der Weg des Schalls ins Innenohr</h3>
+<p>Beispiel aus dem Buch: Pünktlich um 12 Uhr mittags ertönen am Samstag in Österreich die <b>Sirenen</b>. Das laute Geräusch versetzt die Luftmoleküle in Schwingung (= <b>Schall</b>). <span class="src">Buch S. 45</span></p>
+<div class="flow">
+<div class="st"><b>1. Ohrmuschel und äußerer Gehörgang</b>: fangen wie ein <b>Schalltrichter</b> die Schallwellen auf und leiten sie Richtung Mittelohr. <span class="src">Buch S. 45</span> <span class="src">PPT Ohr, Folie 7</span></div><div class="ar">↓</div>
+<div class="st"><b>2. Trommelfell</b>: dünnes Häutchen, schließt den Gehörgang nach innen ab; wird <b>in Schwingung versetzt</b>. <span class="src">Buch S. 45</span></div><div class="ar">↓</div>
+<div class="st"><b>3. Gehörknöchelchen</b> (<b>Hammer, Amboss, Steigbügel</b>): durch Gelenke verbunden; verstärken die Schwingung durch <b>Hebelkräfte um das 20-Fache</b>. <span class="src">Buch S. 45</span></div><div class="ar">↓</div>
+<div class="st"><b>4. Ovales Fenster</b>: Beginn der Schnecke. <span class="src">PPT Ohr, Folie 7</span></div><div class="ar">↓</div>
+<div class="st"><b>5. Vorhofgang</b>: Die Schwingungen kommen zuerst in den mit Flüssigkeit gefüllten Vorhofgang und breiten sich bis zur <b>Spitze der Schnecke</b> aus (die Schallwelle „wandert hinein“). <span class="src">Buch S. 46</span> <span class="src">PPT Ohr, Folie 8</span></div><div class="ar">↓</div>
+<div class="st"><b>6. Paukengang</b>: Von der Spitze gelangen sie weiter in den Paukengang (die Schallwelle „wandert hinaus“). <span class="src">Buch S. 46</span> <span class="src">PPT Ohr, Folie 8</span></div><div class="ar">↓</div>
+<div class="st"><b>7. Rundes Fenster</b>: Hier werden die Schwingungen wieder aus der Schnecke ins Mittelohr abgeleitet (Druckausgleich über Paukenhöhle und Ohrtrompete). <span class="src">Buch S. 46</span> <span class="src">PPT Ohr, Folie 8</span></div>
+</div>
+<div class="merke"><div class="ml">Und wo wird gehört?</div>Im <b>Schneckengang</b> wird die Schallwelle in ein <b>elektrochemisches Signal</b> umgewandelt. <span class="src">PPT Ohr, Folie 8</span></div>
+<div class="hint"><div class="hl">📝 Paukengang</div>Die PPT schreibt „Posaunengang“. Gemeint ist der <b>Paukengang</b> (Tippfehler).</div>
+</div>
+
+<div class="sub" data-title="Reizung im Cortischen Organ">
+<h3>Die Reizung des Hörorgans</h3>
+<p>Das Hörorgan (<b>Cortisches Organ</b>) besteht aus der <b>Basilarmembran</b>, den darauf liegenden <b>Haarsinneszellen</b> und der <b>Deckmembran</b>. <span class="src">Buch S. 46</span></p>
+<ol>
+<li>Die Druckwelle in der Flüssigkeit der Gehörschnecke bringt die <b>Basilarmembran</b> zum Schwingen.</li>
+<li>Die Schwingung breitet sich in Richtung Schneckenspitze aus (<b>Wanderwellen</b>).</li>
+<li>Die Wanderwellen verschieben Basilar- und Deckmembran <b>gegeneinander</b>.</li>
+<li>Dadurch werden die <b>Haarsinneszellen</b> in eine bestimmte Richtung <b>ausgelenkt</b> (PPT: die Sinneshaare werden durch die Bewegung der Deckmembran in Richtung Basilarmembran gebeugt).</li>
+<li>Das löst in den Haarsinneszellen einen <b>elektrischen Impuls</b> aus.</li>
+<li>Der Impuls wird über den <b>Hörnerv</b> zum <b>Hörzentrum</b> im Gehirn geleitet. Das Gehirn verarbeitet die Information und erkennt z. B. das Geräusch der Sirene.</li>
+</ol>
+<span class="src">Buch S. 46</span> <span class="src">PPT Ohr, Folie 9</span>
+<p>Im Bild des Cortischen Organs sind <b>innere</b> und <b>äußere Haarsinneszellen</b> beschriftet. <span class="src">Buch S. 45, Abb. 72c</span></p>
+
+<h3>Tonhöhe: Wo schwingt die Basilarmembran?</h3>
+<p>Die <b>Basilarmembran</b> wird im Verlauf des Schneckengangs <b>breiter und dünner</b> und verliert dabei an <b>Steifigkeit</b>. Deshalb bringen Wanderwellen <b>unterschiedlicher Frequenz</b> unterschiedliche Stellen zum Schwingen. Außerdem sind für die Reizaufnahme unterschiedliche Haarsinneszellen zuständig. <span class="src">Buch S. 47</span></p>
+<div class="two">
+<div class="merke" style="margin:0"><div class="ml">hohe Töne</div>werden in der Nähe des <b>ovalen Fensters</b> aufgenommen</div>
+<div class="merke" style="margin:0"><div class="ml">tiefe Töne</div>werden im Bereich der <b>Schneckenspitze</b> aufgenommen</div>
+</div>
+<span class="src">Buch S. 47</span> <span class="src">PPT Ohr, Folie 9</span>
+<div class="zusatz"><div class="zl">💡 Zusatz (nicht aus den Unterlagen)</div>
+Stell dir die Basilarmembran wie eine <b>aufgerollte Klaviertastatur</b> vor: Jeder Ton hat seinen eigenen Platz. Am Eingang (ovales Fenster) liegen die hohen „Tasten“, an der Spitze die tiefen.</div>
+
+<h3>Lautstärke im Ohr</h3>
+<p>Je größer die <b>Amplitude</b> eines Tones, desto stärker vibriert die Basilarmembran und desto mehr Haarsinneszellen werden verbogen. Das führt zu einer höheren Ausschüttung von <b>Transmittern</b> und zu mehr <b>Aktionspotenzialen</b>. <span class="src">Buch S. 46</span></p>
+</div>
+
+<div class="sub" data-title="Fachbegriffe">
+<h3>Fachbegriffe</h3>
+<dl class="terms">
+<dt>Schall</dt><dd>Schwingung der Luftmoleküle, die sich wellenförmig ausbreitet. <span class="src">Buch S. 45</span></dd>
+<dt>Ovales Fenster</dt><dd>Beginn der Schnecke; hier übertragen die Gehörknöchelchen die Schwingung. <span class="src">PPT Ohr, Folie 7</span> <span class="src">Buch S. 45</span></dd>
+<dt>Rundes Fenster</dt><dd>Hier werden die Schwingungen aus der Schnecke ins Mittelohr abgegeben. <span class="src">Buch S. 46</span></dd>
+<dt>Basilarmembran</dt><dd>Membran im Cortischen Organ, auf der die Haarsinneszellen liegen; wird zur Spitze hin breiter und dünner. <span class="src">Buch S. 46–47</span></dd>
+<dt>Deckmembran</dt><dd>Liegt über den Haarsinneszellen; verschiebt sich gegen die Basilarmembran. <span class="src">Buch S. 46</span></dd>
+<dt>Haarsinneszellen</dt><dd>Sinneszellen, die durch Auslenkung einen elektrischen Impuls erzeugen. <span class="src">Buch S. 46</span></dd>
+<dt>Wanderwellen</dt><dd>Schwingungen der Basilarmembran, die sich Richtung Schneckenspitze ausbreiten. <span class="src">Buch S. 46</span></dd>
+<dt>Hörnerv</dt><dd>Leitet die Impulse zum Hörzentrum im Gehirn. <span class="src">Buch S. 46</span></dd>
+</dl>
+</div>
+
+<div class="sub" data-title="Zusammenfassung">
+<h3>Das Wichtigste</h3>
+<ul>
+<li>Weg: <b>Ohrmuschel → Gehörgang → Trommelfell → Hammer, Amboss, Steigbügel</b> (20-fache Verstärkung) → <b>ovales Fenster</b> → <b>Vorhofgang</b> → Schneckenspitze → <b>Paukengang</b> → <b>rundes Fenster</b>.</li>
+<li><b>Cortisches Organ</b> (im Schneckengang) = Basilarmembran + Haarsinneszellen + Deckmembran.</li>
+<li>Wanderwellen verschieben Basilar- und Deckmembran gegeneinander → Haarsinneszellen ausgelenkt → elektrischer Impuls → <b>Hörnerv</b> → Hörzentrum.</li>
+<li><b>Hohe Töne</b> nahe dem ovalen Fenster, <b>tiefe Töne</b> an der Schneckenspitze.</li>
+<li>Größere Amplitude → mehr Haarsinneszellen verbogen → mehr Aktionspotenziale.</li>
+</ul>
+</div>
+
+<div class="sub" data-title="Wiederholung">
+<h3>Teste dich selbst</h3>
+<details class="qa"><summary>Beschreibe den Weg des Schalls von der Ohrmuschel bis zum ovalen Fenster.</summary><div class="ans">Ohrmuschel und Gehörgang fangen die Schallwellen auf und leiten sie zum Trommelfell. Dieses wird in Schwingung versetzt und überträgt sie auf die Gehörknöchelchen (Hammer, Amboss, Steigbügel). Diese verstärken die Schwingung um das 20-Fache und leiten sie zum ovalen Fenster. <span class="src">Buch S. 45</span> <span class="src">PPT Ohr, Folie 7</span></div></details>
+<details class="qa"><summary>Wie gelangt die Schwingung durch die Gehörschnecke?</summary><div class="ans">Vom ovalen Fenster in den Vorhofgang bis zur Schneckenspitze, dann in den Paukengang bis zum runden Fenster, wo sie ins Mittelohr abgeleitet wird. <span class="src">Buch S. 46</span></div></details>
+<details class="qa"><summary>Woraus besteht das Cortische Organ?</summary><div class="ans">Aus Basilarmembran, den darauf liegenden Haarsinneszellen und der Deckmembran. <span class="src">Buch S. 46</span></div></details>
+<details class="qa"><summary>Wie entsteht im Cortischen Organ ein elektrischer Impuls?</summary><div class="ans">Die Druckwelle bringt die Basilarmembran zum Schwingen (Wanderwellen). Basilar- und Deckmembran werden gegeneinander verschoben, die Haarsinneszellen werden ausgelenkt und lösen einen elektrischen Impuls aus. Dieser geht über den Hörnerv zum Hörzentrum. <span class="src">Buch S. 46</span></div></details>
+<details class="qa"><summary>Wo werden hohe und wo tiefe Töne aufgenommen? Warum?</summary><div class="ans">Hohe Töne nahe dem ovalen Fenster, tiefe an der Schneckenspitze. Die Basilarmembran wird im Verlauf breiter und dünner und verliert an Steifigkeit, daher schwingen bei unterschiedlichen Frequenzen unterschiedliche Stellen. <span class="src">Buch S. 47</span></div></details>
+<details class="qa"><summary>Was passiert im Ohr, wenn ein Ton lauter wird?</summary><div class="ans">Die Basilarmembran vibriert stärker, mehr Haarsinneszellen werden verbogen, mehr Transmitter werden ausgeschüttet und mehr Aktionspotenziale entstehen. <span class="src">Buch S. 46</span></div></details>
+<details class="qa"><summary>Um wie viel verstärken die Gehörknöchelchen die Schwingung?</summary><div class="ans">Um das 20-Fache (durch Hebelkräfte). <span class="src">Buch S. 45</span></div></details>
+</div>
+
+<div class="sub extras" data-title="Bilder & Randspalte (Buch)">
+<h3>Was sonst noch auf den Buchseiten steht</h3>
+<ul>
+<li><span class="tag abb">Abb. 72</span> Aufbau des Ohres mit Pfeilen für Schallwellen (blau) und Flüssigkeitsbewegungen (schwarz); Querschnitt der Gehörschnecke; Cortisches Organ. Ausführlich beschrieben im Thema „Aufbau des Ohrs“ unter „Bilder & Randspalte“. <span class="src">Buch S. 45</span></li>
+<li><span class="tag auf">Aufgabe</span> Ältere Menschen hören leise und/oder hohe Töne oft nicht mehr. Nenne mögliche Ursachen. (Hinweise: Thema „Schall“ → Hörgrenzen, Thema „Richtungshören & Gehörschäden“.) <span class="src">Buch S. 47</span></li>
+</ul>
+<h4>PPT Ohr</h4>
+<ul>
+<li><span class="tag abb">Folie 7</span> Bild eines Ohrs mit einlaufenden Schallwellen.</li>
+<li><span class="tag abb">Folie 8</span> Bild der aufgerollten und „ausgerollten“ Schnecke.</li>
+<li><span class="tag abb">Folie 9</span> Schema „Cortisches Organ“ mit Nummern: 1 Vorhofgang, 2 Schneckengang, 3 Paukengang, 4 Hörnerv, 5 Sinneshaare, 6 Deckmembran, 7 Haarzellen, 8 Basilarmembran.</li>
+</ul>
+</div>
+</section>
+
+<!-- ================= THEMA 8: SCHALL ================= -->
+<section class="topic" data-title="Schall" data-group="Ohr" data-icon="〰️" data-color="#a16207" data-src="Buch S. 45–47 · PPT Ohr, Folie 10–15, 18–20">
+
+<div class="sub" data-title="Überblick">
+<h3>Worum geht es?</h3>
+<p><b>Schall</b> ist eine Welle, die sich in einem Medium (z. B. Luft oder Wasser) ausbreitet. <span class="src">PPT Ohr, Folie 10</span></p>
+<p>Die <b>Tonhöhe</b> hängt von der <b>Frequenz</b> ab, die <b>Lautstärke</b> von der <b>Amplitude</b>. Die Lautstärke misst man in <b>Dezibel (dB)</b>. <span class="src">Buch S. 46</span> <span class="src">PPT Ohr, Folie 12</span></p>
+<p>Wie leise ein Ton sein darf, damit wir ihn noch hören, beschreibt die <b>Hörschwelle</b>. Wie hoch ein Ton sein darf, beschreibt die <b>obere Hörgrenze</b>. <span class="src">PPT Ohr, Folie 13–14</span></p>
+<p>Bewegt sich eine Schallquelle, ändert sich der gehörte Ton: der <b>Dopplereffekt</b>. <span class="src">PPT Ohr, Folie 18</span></p>
+</div>
+
+<div class="sub" data-title="Schall & Schallarten">
+<h3>Was ist Schall?</h3>
+<ul>
+<li>Buch: Ein lautes Geräusch versetzt die <b>Luftmoleküle in Schwingung</b> (= Schall). Die Schwingungen breiten sich <b>wellenförmig</b> aus. <span class="src">Buch S. 45</span></li>
+<li>PPT: Schall ist eine <b>mechanische Deformation in einem Medium</b>, die sich als <b>Longitudinalwelle</b> ausbreitet. <span class="src">PPT Ohr, Folie 10</span></li>
+</ul>
+<div class="zusatz"><div class="zl">💡 Zusatz (nicht aus den Unterlagen)</div>
+<b>Longitudinalwelle</b> heißt: Die Teilchen schwingen <b>in Ausbreitungsrichtung</b> vor und zurück. Es entstehen abwechselnd Bereiche, wo die Luft dichter und dünner ist. Stell dir eine Spiralfeder vor, die du vorne anstößt: Der „Stoß“ wandert durch die Feder.</div>
+<h4>Schallgeschwindigkeit</h4>
+<div class="tw"><table>
+<tr><th>Medium</th><th>Schallgeschwindigkeit</th></tr>
+<tr><td>Luft</td><td><b>343 m/s</b></td></tr>
+<tr><td>Wasser</td><td><b>1484 m/s</b>, schneller, da die Moleküle stärker miteinander verbunden sind</td></tr>
+</table></div>
+<span class="src">PPT Ohr, Folie 10</span>
+
+<h3>Schallarten</h3>
+<p>Die PPT zeigt Oszilloskop-Bilder von <b>Geräusch</b>, <b>Klang</b> und <b>Ton</b> und fragt: „Welche weitere Schallart fehlt?“ Antwort: der <b>Knall</b>. <span class="src">PPT Ohr, Folie 11</span></p>
+<figure class="schema">
+<div class="two" style="grid-template-columns:repeat(4,1fr)">
+<svg id="wTon" viewBox="0 0 200 130"></svg><svg id="wKlang" viewBox="0 0 200 130"></svg><svg id="wGer" viewBox="0 0 200 130"></svg><svg id="wKnall" viewBox="0 0 200 130"></svg>
+</div>
+<figcaption>Selbst gezeichnete, vereinfachte Schwingungsbilder (nach der Idee von PPT Ohr, Folie 11).</figcaption>
+</figure>
+<div class="zusatz"><div class="zl">💡 Zusatz (nicht aus den Unterlagen)</div>
+Die PPT zeigt nur die Bilder, ohne Erklärung. So kann man die vier Schallarten unterscheiden:<br>
+• <b>Ton</b>: eine einzige, gleichmäßige (sinusförmige) Schwingung, z. B. Stimmgabel.<br>
+• <b>Klang</b>: mehrere Töne zusammen, das Muster wiederholt sich regelmäßig, z. B. Musikinstrument.<br>
+• <b>Geräusch</b>: unregelmäßige Schwingung ohne Muster, z. B. Rauschen.<br>
+• <b>Knall</b>: kurze, sehr starke Schwingung, die schnell abklingt, z. B. Schuss.</div>
+</div>
+
+<div class="sub" data-title="Tonhöhe & Frequenz">
+<h3>Tonhöhe und Frequenz</h3>
+<p>Die <b>Tonhöhe</b> wird durch die <b>Frequenz</b> bestimmt. <span class="src">Buch S. 46</span> <span class="src">PPT Ohr, Folie 12</span></p>
+<div class="merke"><div class="ml">Merke</div>
+<b>Frequenz</b>: Anzahl der Schwingungen pro Sekunde. Einheit: <b>Hertz (Hz)</b>.<br>
+<b>Je größer die Frequenz, desto höher der Ton</b> (und umgekehrt).<br>
+<b>f = 1/T</b>, T = <b>Periodendauer</b><br>
+Menschliches Ohr: Frequenzen von <b>16 bis 20 000 Hz</b>.</div>
+<span class="src">Buch S. 46</span> <span class="src">PPT Ohr, Folie 12</span>
+<div class="zusatz"><div class="zl">💡 Zusatz (nicht aus den Unterlagen)</div>
+Die <b>Periodendauer T</b> ist die Zeit für <b>eine</b> vollständige Schwingung. Rechenbeispiel: Dauert eine Schwingung T = 0,01 s, dann ist f = 1 / 0,01 s = <b>100 Hz</b>, also 100 Schwingungen pro Sekunde.</div>
+</div>
+
+<div class="sub" data-title="Lautstärke & dB">
+<h3>Lautstärke</h3>
+<p>Die <b>Lautstärke</b> wird durch die <b>Amplitude</b> (Schwingungsweite) der Schallwelle bestimmt (= <b>Schalldruck</b>). Je größer die Amplitude, desto stärker vibriert die Basilarmembran. <span class="src">Buch S. 46</span></p>
+<p><b>Schalldruck</b> wird auch als <b>Schallpegel</b> bezeichnet und in <b>Dezibel (dB)</b> angegeben. <span class="src">Buch S. 46, Randspalte</span></p>
+<h4>Beispiele</h4>
+<div class="two">
+<div class="tw"><table>
+<tr><th colspan="3">Buch (Abb. 73) <span class="src">Buch S. 46</span></th></tr>
+<tr><th>Geräuschquelle</th><th>Lautstärke</th><th>Empfindung</th></tr>
+<tr><td>Knallkörper</td><td>130–170 dB</td><td>extrem laut</td></tr>
+<tr><td>Düsenflieger</td><td>120 dB</td><td>extrem laut</td></tr>
+<tr><td>Presslufthammer</td><td>110 dB</td><td>extrem laut</td></tr>
+<tr><td>Diskothek</td><td>100 dB</td><td>sehr laut</td></tr>
+<tr><td>LKW</td><td>90 dB</td><td>laut</td></tr>
+<tr><td>lautes Rufen, Moped</td><td>70 dB</td><td>laut</td></tr>
+<tr><td>Alltagslärm im Büro / Klassenzimmer</td><td>60 dB</td><td>mäßig</td></tr>
+<tr><td>Gespräch</td><td>50 dB</td><td>relativ leise</td></tr>
+<tr><td>Flüstern</td><td>40 dB</td><td>leise</td></tr>
+<tr><td>Rascheln von Blättern im Wind</td><td>20–30 dB</td><td>leise</td></tr>
+<tr><td>Atmen</td><td>10 dB</td><td>sehr leise</td></tr>
+<tr><td>kein Geräusch</td><td>0 dB</td><td>Stille</td></tr>
+</table></div>
+<div class="tw"><table>
+<tr><th colspan="3">PPT (Schalldruckpegel) <span class="src">PPT Ohr, Folie 15</span></th></tr>
+<tr><th>Schallquelle</th><th>Entfernung</th><th>Pegel</th></tr>
+<tr><td>Düsenflugzeug</td><td>30 m</td><td>150 dB</td></tr>
+<tr><td>Gewehrschuss</td><td>1 m</td><td>140 dB</td></tr>
+<tr><td>Diskothek</td><td>1 m</td><td>100 dB</td></tr>
+<tr><td>PKW</td><td>10 m</td><td>60–80 dB</td></tr>
+<tr><td>TV (Zimmerlautstärke)</td><td>1 m</td><td>60 dB</td></tr>
+<tr><td>Blätterrauschen, Atmen</td><td>am Ohr</td><td>10 dB</td></tr>
+</table></div>
+</div>
+<div class="merke"><div class="ml">Wichtige Grenzwerte</div>
+<b>Gehörschäden</b> bei langfristiger Einwirkung ab <b>85 dB</b> (Buch: andauernder Lärm über 85 dB macht schwerhörig). <span class="src">Buch S. 46, Abb. 73</span> <span class="src">PPT Ohr, Folie 15</span><br>
+<b>Schmerzgrenze</b>: siehe Unterschied unten.</div>
+<div class="diff"><div class="dl">⚖️ Buch und PPT nennen unterschiedliche Werte</div>
+<b>Schmerzgrenze:</b> Buch <b>139 dB</b> <span class="src">Buch S. 46, Abb. 73</span> · PPT <b>130 dB</b> <span class="src">PPT Ohr, Folie 15</span><br>
+<b>Düsenflugzeug:</b> Buch <b>120 dB</b> (ohne Entfernungsangabe) <span class="src">Buch S. 46</span> · PPT <b>150 dB</b> in 30 m Entfernung <span class="src">PPT Ohr, Folie 15</span><br>
+<b>Blätter:</b> Buch „Rascheln von Blättern im Wind“ 20–30 dB · PPT „Blätterrauschen, Atmen“ 10 dB.<br>
+Frag am besten deine Lehrkraft, welcher Wert für den Test gilt.</div>
+<h4>Wie empfinden wir Lautstärke-Unterschiede?</h4>
+<ul>
+<li>0 dB = vollkommene Stille; bis 30 dB empfinden Menschen Geräusche als <b>leise</b>.</li>
+<li>Steigt die Lautstärke um <b>10 dB</b>, empfindet man den Lärm als <b>doppelt so laut</b>.</li>
+<li>Ein Anstieg um <b>20 dB</b> wird als <b>Vervierfachung</b> empfunden.</li>
+<li>Eine Änderung um <b>1 dB</b> kann man gerade noch wahrnehmen.</li>
+</ul>
+<span class="src">Buch S. 46, Abb. 73</span>
+</div>
+
+<div class="sub" data-title="Hörschwelle & Hörgrenzen">
+<h3>Hörschwelle</h3>
+<div class="merke"><div class="ml">Definition</div>Die <b>Hörschwelle</b> ist der Schalldruck, bei dem das menschliche Gehör Töne oder Geräusche <b>gerade noch wahrnimmt</b>. <span class="src">PPT Ohr, Folie 13</span></div>
+<ul>
+<li>Die Hörschwelle ist <b>abhängig von der Frequenz</b>.</li>
+<li>Das menschliche Gehör ist am <b>empfindlichsten</b> für Frequenzen zwischen <b>3500 und 4000 Hz</b>.</li>
+<li><b>2 kHz</b> entspricht einem Schalldruckpegel von <b>0 dB</b>.</li>
+</ul>
+<span class="src">PPT Ohr, Folie 13</span>
+<p>Im Diagramm der PPT (Folie 14) liegt der Bereich von <b>Musik</b> und <b>Gesprächen</b> zwischen der <b>Hörschwelle</b> (unten) und der <b>Schmerzgrenze</b> (oben). <span class="src">PPT Ohr, Folie 14</span></p>
+<h3>Obere Hörgrenze</h3>
+<div class="two">
+<div class="tw"><table>
+<tr><th>Tier</th><th>obere Hörgrenze</th></tr>
+<tr><td>Aal</td><td>0,5 kHz</td></tr>
+<tr><td>Taube</td><td>12 kHz</td></tr>
+<tr><td>Fledermaus</td><td>175 kHz</td></tr>
+<tr><td>Delfin</td><td>200 kHz</td></tr>
+</table></div>
+<div class="tw"><table>
+<tr><th>Mensch</th><th>obere Hörgrenze</th></tr>
+<tr><td>Jugendliche/r</td><td>16–20 kHz</td></tr>
+<tr><td>50-Jährige/r</td><td>12 kHz</td></tr>
+<tr><td>Greis</td><td>5 kHz</td></tr>
+</table></div>
+</div>
+<span class="src">PPT Ohr, Folie 14</span>
+<p>Buch: Die tiefsten Töne, die der Mensch wahrnehmen kann, liegen bei <b>16 Hz</b>, die höchsten bei <b>20 000 Hz</b>. <span class="src">Buch S. 46</span></p>
+<div class="zusatz"><div class="zl">💡 Zusatz (nicht aus den Unterlagen)</div>1 kHz (Kilohertz) = 1000 Hz. 20 kHz sind also 20 000 Hz.</div>
+<h4>Tiere und Ultraschall</h4>
+<ul>
+<li><b>Nachtfalter</b> können mit einem Hörorgan im Brustbereich die <b>Ultraschalllaute</b> jagender Fledermäuse hören. Dann falten sie blitzschnell ihre Flügel zusammen und lassen sich fallen. <span class="src">Buch S. 46, Randspalte</span></li>
+<li><b>Fledermäuse</b> stoßen bei der Jagd Pfiffe im <b>Ultraschallbereich</b> aus. Die Schallwellen werden von Objekten reflektiert und liefern ein Bild der Umgebung (= <b>Echoortung</b>). Selbst Hindernisse von nur <b>0,06 mm</b> nehmen sie wahr. <span class="src">Buch S. 47</span></li>
+</ul>
+</div>
+
+<div class="sub" data-title="Dopplereffekt">
+<h3>Dopplereffekt</h3>
+<div class="merke"><div class="ml">Definition</div>Physikalischer Effekt, bei dem sich die <b>Wellenlänge</b> eines Signals ändert, wenn sich <b>Sender und/oder Empfänger bewegen</b>. Entdeckt <b>1842</b> vom österreichischen Physiker <b>Christian Doppler</b>. <span class="src">PPT Ohr, Folie 18</span></div>
+<ul>
+<li>In einem ruhenden Medium breiten sich Wellen in <b>alle Richtungen gleich schnell</b> aus.</li>
+<li>Bewegen sich Quelle oder Empfänger, werden die Wellen <b>gestaucht</b> oder <b>gestreckt</b>.</li>
+<li>Die vom Empfänger <b>wahrgenommene Frequenz</b> unterscheidet sich dann von der <b>ausgesendeten Frequenz</b>. Beispiel: <b>Martinshorn</b>.</li>
+</ul>
+<span class="src">PPT Ohr, Folie 19</span>
+<div class="tw"><table>
+<tr><th>Sender und/oder Empfänger bewegen sich …</th><th>Wellenlänge</th></tr>
+<tr><td><b>aufeinander zu</b></td><td><b>gestaucht / verkürzt</b></td></tr>
+<tr><td><b>voneinander weg</b></td><td><b>gestreckt / vergrößert</b></td></tr>
+</table></div>
+<span class="src">PPT Ohr, Folie 20</span>
+<figure class="schema"><svg id="doppler" viewBox="0 0 420 260" style="max-width:560px"></svg>
+<figcaption>Selbst gezeichnet: Eine Quelle bewegt sich nach rechts. Vorne liegen die Wellen enger, hinten weiter auseinander.</figcaption></figure>
+<div class="zusatz"><div class="zl">💡 Zusatz (nicht aus den Unterlagen)</div>
+Verbindung zur Tonhöhe: Kürzere Wellenlänge bedeutet höhere Frequenz, also einen <b>höheren Ton</b>. Darum klingt das Martinshorn beim <b>Herannahen höher</b> und beim <b>Wegfahren tiefer</b> (das typische „Iiiii–uuuu“).</div>
+</div>
+
+<div class="sub" data-title="Zusammenfassung">
+<h3>Das Wichtigste</h3>
+<ul>
+<li><b>Schall</b> = mechanische Deformation in einem Medium, breitet sich als <b>Longitudinalwelle</b> aus. Luft 343 m/s, Wasser 1484 m/s.</li>
+<li>Schallarten: <b>Ton, Klang, Geräusch, Knall</b>.</li>
+<li><b>Frequenz</b> (Hz) = Schwingungen pro Sekunde → <b>Tonhöhe</b>; f = 1/T. Mensch: <b>16–20 000 Hz</b>.</li>
+<li><b>Amplitude</b> → <b>Lautstärke</b> (Schalldruck, dB). +10 dB = doppelt so laut.</li>
+<li>Schäden ab <b>85 dB</b> (langfristig); Schmerzgrenze 130 dB (PPT) bzw. 139 dB (Buch).</li>
+<li><b>Hörschwelle</b> hängt von der Frequenz ab; am empfindlichsten bei <b>3500–4000 Hz</b>.</li>
+<li>Obere Hörgrenze sinkt mit dem Alter (16–20 → 12 → 5 kHz).</li>
+<li><b>Dopplereffekt</b> (Christian Doppler, 1842): aufeinander zu → Wellen gestaucht; voneinander weg → gestreckt.</li>
+</ul>
+</div>
+
+<div class="sub" data-title="Wiederholung">
+<h3>Teste dich selbst</h3>
+<details class="qa"><summary>Was ist Schall laut PPT?</summary><div class="ans">Eine mechanische Deformation in einem Medium, die sich als Longitudinalwelle ausbreitet. <span class="src">PPT Ohr, Folie 10</span></div></details>
+<details class="qa"><summary>Warum ist Schall in Wasser schneller als in Luft? Nenne beide Geschwindigkeiten.</summary><div class="ans">Weil die Moleküle im Wasser stärker miteinander verbunden sind. Luft 343 m/s, Wasser 1484 m/s. <span class="src">PPT Ohr, Folie 10</span></div></details>
+<details class="qa"><summary>Nenne die vier Schallarten.</summary><div class="ans">Geräusch, Klang, Ton und Knall. <span class="src">PPT Ohr, Folie 11</span></div></details>
+<details class="qa"><summary>Was ist die Frequenz, und wie hängt sie mit der Tonhöhe zusammen?</summary><div class="ans">Die Anzahl der Schwingungen pro Sekunde, Einheit Hertz (Hz). Je größer die Frequenz, desto höher der Ton. f = 1/T. <span class="src">Buch S. 46</span> <span class="src">PPT Ohr, Folie 12</span></div></details>
+<details class="qa"><summary>Welchen Frequenzbereich kann der Mensch hören?</summary><div class="ans">16 bis 20 000 Hz. <span class="src">Buch S. 46</span> <span class="src">PPT Ohr, Folie 12</span></div></details>
+<details class="qa"><summary>Wodurch wird die Lautstärke bestimmt, und in welcher Einheit wird sie angegeben?</summary><div class="ans">Durch die Amplitude (Schwingungsweite) der Schallwelle (= Schalldruck). Einheit Dezibel (dB). <span class="src">Buch S. 46</span></div></details>
+<details class="qa"><summary>Wie verändert sich die empfundene Lautstärke bei +10 dB und +20 dB?</summary><div class="ans">+10 dB: doppelt so laut. +20 dB: viermal so laut. <span class="src">Buch S. 46, Abb. 73</span></div></details>
+<details class="qa"><summary>Ab welcher Lautstärke drohen bei langfristiger Einwirkung Gehörschäden? Wo liegt die Schmerzgrenze?</summary><div class="ans">Ab 85 dB. Schmerzgrenze: 130 dB laut PPT, 139 dB laut Buch. <span class="src">PPT Ohr, Folie 15</span> <span class="src">Buch S. 46</span></div></details>
+<details class="qa"><summary>Was ist die Hörschwelle? Wofür ist das Ohr am empfindlichsten?</summary><div class="ans">Der Schalldruck, bei dem das Gehör Töne oder Geräusche gerade noch wahrnimmt. Sie hängt von der Frequenz ab; am empfindlichsten ist das Ohr bei 3500–4000 Hz. <span class="src">PPT Ohr, Folie 13</span></div></details>
+<details class="qa"><summary>Wie verändert sich die obere Hörgrenze beim Menschen mit dem Alter?</summary><div class="ans">Jugendliche 16–20 kHz, 50-Jährige 12 kHz, Greise 5 kHz. <span class="src">PPT Ohr, Folie 14</span></div></details>
+<details class="qa"><summary>Was ist der Dopplereffekt? Wer hat ihn entdeckt?</summary><div class="ans">Die Wellenlänge eines Signals ändert sich, wenn sich Sender und/oder Empfänger bewegen: aufeinander zu → gestaucht, voneinander weg → gestreckt. Entdeckt 1842 vom österreichischen Physiker Christian Doppler. <span class="src">PPT Ohr, Folie 18–20</span></div></details>
+</div>
+
+<div class="sub extras" data-title="Bilder & Randspalte (Buch)">
+<h3>Was sonst noch auf den Buchseiten steht</h3>
+<h4>Buch S. 46</h4>
+<ul>
+<li><span class="tag rand">Rand</span> Schalldruck: auch Schallpegel genannt, in Dezibel (dB) angegeben.</li>
+<li><span class="tag wis">Wissen</span> Nachtfalter hören Ultraschall von Fledermäusen (siehe „Hörschwelle & Hörgrenzen“).</li>
+<li><span class="tag abb">Abb. 73</span> Geräusche und ihre Lautstärke (Tabelle siehe „Lautstärke & dB“), mit Bildunterschrift zu 0 dB, 30 dB, 85 dB, 139 dB, +10 dB, +20 dB und 1 dB.</li>
+</ul>
+<h4>Buch S. 47</h4>
+<ul>
+<li><span class="tag wis">Wissen</span> Fledermäuse und Echoortung (Abb. 76: Fledermaus bei der nächtlichen Jagd).</li>
+</ul>
+<h4>PPT Ohr</h4>
+<ul>
+<li><span class="tag abb">Folie 10</span> Gitter-Animation einer Schallwelle und die Wellengleichung (nur als Bild).</li>
+<li><span class="tag abb">Folie 13</span> Diagramm der Ruhehörschwelle (Schalldruckpegel in dB über Frequenz in kHz) mit „Bereich maximaler Empfindlichkeit“.</li>
+<li><span class="tag abb">Folie 14</span> Hörfläche: Hörschwelle, Schmerzgrenze, Bereiche „Musik“ und „Gespräche“.</li>
+<li><span class="tag abb">Folie 18–20</span> Porträt Christian Doppler; Bilder eines Rettungsautos mit gestauchten bzw. gestreckten Wellen.</li>
+</ul>
+</div>
+</section>
+
+<!-- ================= THEMA 9: RICHTUNGSHÖREN & GEHÖRSCHÄDEN ================= -->
+<section class="topic" data-title="Richtungshören & Gehörschäden" data-group="Ohr" data-icon="🎧" data-color="#334155" data-src="Buch S. 47 · PPT Ohr, Folie 2, 16–17, 21–22">
+
+<div class="sub" data-title="Überblick">
+<h3>Worum geht es?</h3>
+<p>Weil wir <b>zwei Ohren</b> haben, können wir erkennen, aus welcher <b>Richtung</b> ein Schall kommt. Das Gehirn vergleicht dafür, wann und wie laut der Schall an jedem Ohr ankommt. <span class="src">Buch S. 47</span> <span class="src">PPT Ohr, Folie 16–17</span></p>
+<p>Die <b>Haarsinneszellen</b> sind sehr empfindlich. Zu viel oder zu langer Lärm kann sie <b>dauerhaft schädigen</b>. <span class="src">Buch S. 47</span></p>
+<p>Bei der <b>Schwerhörigkeit</b> unterscheidet man <b>Schallleitungs-</b> und <b>Schallempfindungsschwerhörigkeit</b>. <span class="src">PPT Ohr, Folie 21–22</span></p>
+</div>
+
+<div class="sub" data-title="Richtungshören">
+<h3>Richtungshören (räumliches Hören)</h3>
+<div class="merke"><div class="ml">Definition</div><b>Richtungshören</b> ist die Fähigkeit des Ohres und des Gehirns, die <b>Richtung ankommender Schallwellen</b> zu erkennen. <span class="src">PPT Ohr, Folie 16</span></div>
+<h4>Buch</h4>
+<p>Weil der Mensch <b>zwei Ohren</b> hat, kann er „räumlich“ hören. Je nachdem, wie weit jedes Ohr von der Schallquelle entfernt ist, erreichen die Schallwellen die Ohren zu <b>unterschiedlichen Zeitpunkten</b>. Das Gehirn kann diese <b>Zeitdifferenz</b> verrechnen und so die Richtung ermitteln. <span class="src">Buch S. 47</span></p>
+<h4>PPT</h4>
+<ul>
+<li>Die Lokalisierung von Schallsignalen wird durch <b>beidohriges (binaurales) Hören</b> ermöglicht.</li>
+<li>Entscheidende Kriterien: <b>Einfallswinkel</b> und <b>Entfernung</b>, <b>Frequenzbereich</b>.</li>
+<li><b>Pegeldifferenz (Wegdifferenz)</b>: Lautstärkedifferenz zwischen linkem und rechtem Ohr.</li>
+<li>Das Ohr, das von der Schallquelle <b>abgewandt</b> ist, ist weiter entfernt. Die Schallwellen brauchen daher <b>länger</b>, um es zu erreichen.</li>
+<li>Durch <b>Bewegen des Kopfes</b> wird die Lokalisation besser.</li>
+</ul>
+<span class="src">PPT Ohr, Folie 16–17</span>
+<div class="zusatz"><div class="zl">💡 Zusatz (nicht aus den Unterlagen)</div>
+Genau genommen nutzt das Gehirn zwei Hinweise: den <b>Zeitunterschied</b> (der Weg zum abgewandten Ohr ist länger = Wegdifferenz) und den <b>Lautstärkeunterschied</b> (das abgewandte Ohr liegt im „Schatten“ des Kopfes = Pegeldifferenz). Die PPT fasst beides in einem Punkt zusammen.</div>
+<div class="versuch"><div class="vl">🔬 Versuch aus dem Buch: Richtungshören</div>
+<b>Material:</b> 2 m langer Schlauch, Lineal<br>
+<b>Anleitung:</b> Die Versuchsperson sitzt mit dem Rücken zum Tisch und hält sich die beiden Schlauchenden an die Ohren. Der Schlauch liegt hinter ihr auf dem Tisch und hat genau in der Mitte eine Markierung. Mit einem Lineal wird links oder rechts von der Markierung auf den Schlauch geklopft. Die Versuchsperson muss sagen, ob links oder rechts geklopft wurde.<br>
+<b>Aufgabe:</b> Ermittle den kleinsten Abstand von der Mittellinie, bei dem die Versuchsperson noch eine sichere Angabe machen kann. Erläutere das Ergebnis. <span class="src">Buch S. 47, Abb. 77</span></div>
+</div>
+
+<div class="sub" data-title="Gehörschäden">
+<h3>Gehörschäden</h3>
+<p>Gehörschäden treten relativ häufig auf, denn die <b>Haarsinneszellen</b> in der Gehörschnecke sind sehr empfindlich gegenüber <b>Überlastung</b>. <span class="src">Buch S. 47</span></p>
+<ul>
+<li>Zu großer Lärm kann bewirken, dass Haarsinneszellen <b>verbogen</b> werden, <b>abreißen</b> oder <b>absterben</b>.</li>
+<li>Solche Schäden sind <b>irreversibel</b> (nicht rückgängig zu machen).</li>
+<li>Ursachen: z. B. ein sehr <b>lautes Konzert</b> oder ein lauter <b>Knallkörper zu Silvester</b>.</li>
+<li>Auch die <b>Einwirkungsdauer</b> spielt eine Rolle: Geringer Lärm über lange Zeit (häufiges Musikhören mit dem MP3-Player, anhaltender Baustellenlärm) kann ebenso schaden wie starker, kurzzeitiger Lärm.</li>
+<li>In <b>Mitteleuropa</b> leiden etwa <b>20 bis 25 %</b> der Jugendlichen an mehr oder weniger ausgeprägten, dauerhaften Hörverlusten.</li>
+</ul>
+<span class="src">Buch S. 47</span>
+<h4>Zahlen aus der PPT</h4>
+<ul>
+<li>Über <b>1,1 Milliarden</b> Menschen weltweit haben einen Hörverlust (<b>16 %</b> der Weltbevölkerung).</li>
+<li>Nur <b>⅓</b> der Hörgeschädigten ist im Rentenalter; Betroffene werden <b>immer jünger</b> (zu lauter Musikkonsum, z. B. mit AirPods).</li>
+<li><b>3–4 von 1000</b> Neugeborenen haben ein beeinträchtigtes Gehör.</li>
+<li>Langfristige Einwirkung ab <b>85 dB</b> schädigt das Gehör.</li>
+</ul>
+<span class="src">PPT Ohr, Folie 2 und 15</span>
+<div class="zusatz"><div class="zl">💡 Zusatz (nicht aus den Unterlagen)</div>
+Tipps gegen Gehörschäden (passt zur Buch-Aufgabe „Liste mit Tipps für Jugendliche“): Kopfhörer höchstens auf etwa 60 % Lautstärke stellen; Pausen machen; bei Konzerten und in der Disco Gehörschutz tragen und nicht direkt neben den Boxen stehen; zu Silvester Abstand von Knallkörpern halten; Ohrensausen nach Lärm ernst nehmen und den Ohren Ruhe gönnen.</div>
+</div>
+
+<div class="sub" data-title="Schwerhörigkeit">
+<h3>Krankheitsbild Schwerhörigkeit</h3>
+<div class="tw"><table>
+<tr><th></th><th>1) Schallleitungsschwerhörigkeit</th><th>2) Schallempfindungsschwerhörigkeit</th></tr>
+<tr><td><b>Was ist gestört?</b></td><td>die <b>Schallübertragung</b> im äußeren Ohrbereich oder im <b>Mittelohr</b></td><td>die <b>Schallwahrnehmung</b> (elektrophysiologische Störung); sensorischer oder neuraler Defekt</td></tr>
+<tr><td><b>Wo?</b></td><td>Außenohr / Mittelohr</td><td><b>Innenohr</b> oder <b>Hörnerv</b></td></tr>
+<tr><td><b>Ursachen</b></td><td>Ohrmuschelfehlbildung, Entzündung, Fremdkörper, Einreißen des Trommelfells</td><td>angeborene Schwerhörigkeit, Altersdegeneration, Entzündung</td></tr>
+</table></div>
+<span class="src">PPT Ohr, Folie 21–22</span>
+<div class="zusatz"><div class="zl">💡 Zusatz (nicht aus den Unterlagen)</div>
+Merkhilfe: Bei der <b>Schallleitungs</b>schwerhörigkeit kommt der Schall nicht richtig <b>hin</b> (die „Leitung“ ist gestört). Bei der <b>Schallempfindungs</b>schwerhörigkeit kommt er zwar an, wird aber nicht richtig <b>empfunden</b> (Sinneszellen oder Nerv sind kaputt). Lärmschäden an den Haarsinneszellen gehören also zur zweiten Gruppe.</div>
+</div>
+
+<div class="sub" data-title="Zusammenfassung">
+<h3>Das Wichtigste</h3>
+<ul>
+<li><b>Richtungshören</b> = Ohr + Gehirn erkennen die Richtung des Schalls; möglich durch <b>binaurales</b> (beidohriges) Hören.</li>
+<li>Das abgewandte Ohr ist weiter weg → Schall kommt <b>später</b> an; das Gehirn verrechnet die <b>Zeitdifferenz</b>. Dazu: <b>Pegeldifferenz</b> (Lautstärkeunterschied). Kopfbewegung hilft.</li>
+<li><b>Gehörschäden</b>: Haarsinneszellen werden verbogen, reißen ab, sterben ab → <b>irreversibel</b>. Lautstärke <b>und</b> Dauer zählen.</li>
+<li>20–25 % der Jugendlichen in Mitteleuropa haben dauerhafte Hörverluste; weltweit über 1,1 Mrd. Menschen.</li>
+<li><b>Schallleitungsschwerhörigkeit</b>: Außen-/Mittelohr (z. B. Trommelfellriss). <b>Schallempfindungsschwerhörigkeit</b>: Innenohr/Hörnerv (z. B. Alter).</li>
+</ul>
+</div>
+
+<div class="sub" data-title="Wiederholung">
+<h3>Teste dich selbst</h3>
+<details class="qa"><summary>Was versteht man unter Richtungshören?</summary><div class="ans">Die Fähigkeit des Ohres und des Gehirns, die Richtung ankommender Schallwellen zu erkennen. <span class="src">PPT Ohr, Folie 16</span></div></details>
+<details class="qa"><summary>Wie kann das Gehirn die Richtung eines Schalls bestimmen?</summary><div class="ans">Die Schallwellen erreichen die beiden Ohren zu unterschiedlichen Zeitpunkten, weil das abgewandte Ohr weiter entfernt ist. Das Gehirn verrechnet diese Zeitdifferenz. Außerdem gibt es eine Pegeldifferenz (Lautstärkeunterschied) zwischen den Ohren. <span class="src">Buch S. 47</span> <span class="src">PPT Ohr, Folie 16–17</span></div></details>
+<details class="qa"><summary>Was bedeutet „binaural“, und wie kann man die Lokalisation verbessern?</summary><div class="ans">Binaural = beidohrig. Durch Bewegen des Kopfes wird die Lokalisation besser. <span class="src">PPT Ohr, Folie 16–17</span></div></details>
+<details class="qa"><summary>Was passiert bei einem Lärmschaden mit den Haarsinneszellen?</summary><div class="ans">Sie werden verbogen, reißen ab oder sterben ab. Solche Schäden sind irreversibel. <span class="src">Buch S. 47</span></div></details>
+<details class="qa"><summary>Warum kann auch leiser Lärm das Gehör schädigen?</summary><div class="ans">Weil auch die Einwirkungsdauer eine Rolle spielt: Geringer Lärm über lange Zeit (häufiges Musikhören, Baustellenlärm) kann ebenso schaden wie starker, kurzzeitiger Lärm. <span class="src">Buch S. 47</span></div></details>
+<details class="qa"><summary>Wie viele Jugendliche in Mitteleuropa haben dauerhafte Hörverluste?</summary><div class="ans">Etwa 20 bis 25 %. <span class="src">Buch S. 47</span></div></details>
+<details class="qa"><summary>Unterscheide Schallleitungs- und Schallempfindungsschwerhörigkeit (Ort und Ursachen).</summary><div class="ans">Schallleitung: Störung der Schallübertragung im äußeren Ohr oder Mittelohr; Ursachen: Ohrmuschelfehlbildung, Entzündung, Fremdkörper, Einreißen des Trommelfells. Schallempfindung: elektrophysiologische Störung der Schallwahrnehmung (sensorisch oder neural), Schaden im Innenohr oder am Hörnerv; Ursachen: angeboren, Altersdegeneration, Entzündung. <span class="src">PPT Ohr, Folie 21–22</span></div></details>
+<details class="qa"><summary>Buch-Aufgabe: Warum hören ältere Menschen leise und/oder hohe Töne oft nicht mehr?</summary><div class="ans">Aus den Unterlagen: Die obere Hörgrenze sinkt mit dem Alter (Jugendliche 16–20 kHz, 50-Jährige 12 kHz, Greise 5 kHz) <span class="src">PPT Ohr, Folie 14</span>. Altersdegeneration ist eine Ursache der Schallempfindungsschwerhörigkeit <span class="src">PPT Ohr, Folie 22</span>. Haarsinneszellen können durch Lärm über das ganze Leben irreversibel geschädigt werden <span class="src">Buch S. 47</span>.</div></details>
+</div>
+
+<div class="sub extras" data-title="Bilder & Randspalte (Buch)">
+<h3>Was sonst noch auf der Buchseite steht</h3>
+<h4>Buch S. 47</h4>
+<ul>
+<li><span class="tag auf">Aufgabe</span> Ältere Menschen hören leise und/oder hohe Töne oft nicht mehr. Nenne mögliche Ursachen (siehe Wiederholung).</li>
+<li><span class="tag abb">Abb. 74</span> Das Hören von lauter Musik sowie häufiges Musikhören können zu Gehörschäden führen (Foto: Jugendliche mit Kopfhörern).</li>
+<li><span class="tag auf">Aufgabe</span> Erstelle eine Liste mit Tipps für Jugendliche, um Gehörschäden zu vermeiden (Vorschlag als Zusatz im Unter-Tab „Gehörschäden“).</li>
+<li><span class="tag abb">Abb. 75</span> Räumliches Hören: Zeichnung, wie der Schall die beiden Ohren unterschiedlich erreicht.</li>
+<li><span class="tag wis">Wissen</span> Fledermäuse „sehen“ mit den Ohren: Echoortung mit Ultraschall-Pfiffen; Hindernisse ab 0,06 mm (Abb. 76).</li>
+<li><span class="tag vs">Versuch</span> Richtungshören mit Schlauch (Abb. 77: Versuchsanordnung), siehe Unter-Tab „Richtungshören“.</li>
+</ul>
+<h4>PPT Ohr</h4>
+<ul>
+<li><span class="tag abb">Folie 16</span> Zeichnung eines Buben, der sich zu einem Rufenden umdreht.</li>
+<li><span class="tag abb">Folie 17</span> Schema: Schall trifft schräg auf den Kopf; eingezeichnet sind Einfallsrichtung, Symmetrieebene und Wegdifferenz.</li>
+<li><span class="tag abb">Folie 21</span> Comic eines Mannes mit Hörrohr („Hä??…“).</li>
+</ul>
+</div>
+</section>
+
+</main>
+<script>
+(function(){
+  function lighten(hex, f){
+    var n=parseInt(hex.slice(1),16), r=n>>16, g=(n>>8)&255, b=n&255;
+    r=Math.round(r+(255-r)*f); g=Math.round(g+(255-g)*f); b=Math.round(b+(255-b)*f);
+    return "rgb("+r+","+g+","+b+")";
+  }
+  var topics=[].slice.call(document.querySelectorAll(".topic"));
+  var mainNav=document.getElementById("mainNav");
+  topics.forEach(function(t,ti){
+    var c=t.dataset.color;
+    t.style.setProperty("--c",c);
+    t.style.setProperty("--cl",lighten(c,.9));
+    // Kopf
+    var head=document.createElement("div");
+    head.className="topic-head";
+    head.innerHTML="<h2>"+t.dataset.icon+" "+(ti+1)+". "+t.dataset.title+"</h2><div class='tsrc'>Quellen: "+t.dataset.src+"</div>";
+    t.insertBefore(head,t.firstChild);
+    // Haupt-Tab
+    var b=document.createElement("button");
+    b.type="button"; b.setAttribute("role","tab");
+    b.style.setProperty("--tc",c);
+    b.innerHTML=t.dataset.icon+" "+t.dataset.title+"<small>"+t.dataset.group+"</small>";
+    b.addEventListener("click",function(){show(ti,0,true)});
+    mainNav.appendChild(b);
+    // Unter-Tabs
+    var subs=[].slice.call(t.querySelectorAll(":scope > div.sub"));
+    var sn=document.createElement("nav"); sn.className="subnav"; sn.setAttribute("aria-label","Unterthemen");
+    subs.forEach(function(s,si){
+      var sb=document.createElement("button"); sb.type="button"; sb.setAttribute("role","tab");
+      sb.textContent=s.dataset.title;
+      sb.addEventListener("click",function(){show(ti,si,true)});
+      sn.appendChild(sb);
+      // Blättern
+      var pg=document.createElement("div"); pg.className="pager";
+      var prev=document.createElement("button"); prev.className="btn"; prev.type="button";
+      var next=document.createElement("button"); next.className="btn"; next.type="button";
+      var p=prevOf(ti,si), n=nextOf(ti,si);
+      if(p){prev.textContent="← "+label(p,ti); prev.onclick=function(){show(p[0],p[1],true);window.scrollTo(0,0)};} else prev.style.visibility="hidden";
+      if(n){next.textContent=label(n,ti)+" →"; next.onclick=function(){show(n[0],n[1],true);window.scrollTo(0,0)};} else next.style.visibility="hidden";
+      pg.appendChild(prev); pg.appendChild(next); s.appendChild(pg);
+      // Wiederholung: alle aufdecken
+      if(s.querySelector("details.qa")){
+        var tools=document.createElement("div"); tools.className="qa-tools";
+        var a=document.createElement("button"); a.className="btn"; a.type="button"; a.textContent="Alle Antworten zeigen";
+        var z=document.createElement("button"); z.className="btn"; z.type="button"; z.textContent="Alle verbergen";
+        a.onclick=function(){s.querySelectorAll("details.qa").forEach(function(d){d.open=true})};
+        z.onclick=function(){s.querySelectorAll("details.qa").forEach(function(d){d.open=false})};
+        tools.appendChild(a); tools.appendChild(z);
+        var first=s.querySelector("details.qa"); first.parentNode.insertBefore(tools,first);
+      }
+    });
+    t.insertBefore(sn,head.nextSibling);
+  });
+  function subsOf(ti){return topics[ti].querySelectorAll(":scope > div.sub")}
+  function prevOf(ti,si){ if(si>0) return [ti,si-1]; if(ti>0) return [ti-1,subsOf(ti-1).length-1]; return null; }
+  function nextOf(ti,si){ if(si<subsOf(ti).length-1) return [ti,si+1]; if(ti<topics.length-1) return [ti+1,0]; return null; }
+  function label(p,from){ var s=subsOf(p[0])[p[1]]; return (p[0]!==from? topics[p[0]].dataset.title+": ":"")+s.dataset.title; }
+  var curTi=0;
+  function show(ti,si,push){
+    curTi=ti;
+    topics.forEach(function(t,i){
+      var on=i===ti; t.classList.toggle("active",on);
+      mainNav.children[i].setAttribute("aria-selected",on?"true":"false");
+      if(on){
+        var subs=subsOf(i), btns=t.querySelectorAll("nav.subnav button");
+        [].forEach.call(subs,function(s,j){s.classList.toggle("active",j===si); btns[j].setAttribute("aria-selected",j===si?"true":"false");});
+        var nav=btns[si].parentNode; nav.scrollLeft=Math.max(0,btns[si].offsetLeft-16);
+      }
+    });
+    if(push) history.replaceState(null,"","#t"+(ti+1)+"-"+(si+1));
+  }
+  // Startposition aus der Adresse
+  var m=/^#t(\d+)-(\d+)$/.exec(location.hash||"");
+  var ti0=0, si0=0;
+  if(m){ti0=Math.min(+m[1]-1,topics.length-1); si0=Math.min(+m[2]-1,subsOf(ti0).length-1);}
+  show(ti0,si0,false);
+
+  /* ---------- Augen-Schema ---------- */
+  var eye=document.getElementById("eyeSvg");
+  if(eye){
+    var info=document.getElementById("partInfo");
+    var data=window.EYE_PARTS||{};
+    var list=document.getElementById("partList");
+    Object.keys(data).forEach(function(k){
+      var b=document.createElement("button"); b.type="button"; b.textContent=data[k].name; b.dataset.k=k;
+      b.onclick=function(){sel(k)}; list.appendChild(b);
+    });
+    eye.querySelectorAll(".p").forEach(function(el){ el.addEventListener("click",function(e){e.stopPropagation(); sel(el.dataset.k)}); });
+    function sel(k){
+      eye.classList.add("sel");
+      eye.querySelectorAll(".p").forEach(function(el){el.classList.toggle("hl",el.dataset.k===k)});
+      list.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.dataset.k===k)});
+      var d=data[k];
+      info.innerHTML="<b style='font-size:1.05rem'>"+d.name+"</b><p style='margin:6px 0'><b>PPT:</b> "+d.ppt+" <span class='src'>PPT Auge, Folie 3</span></p>"+(d.buch?"<p style='margin:6px 0'><b>Buch:</b> "+d.buch+" <span class='src'>"+(d.bs||"Buch S. 39")+"</span></p>":"");
+    }
+  }
+
+  /* ---------- Gesichtsfeld ---------- */
+  function sector(cx,cy,r,a1,a2,fill){
+    function pt(a){var rad=(a-90)*Math.PI/180;return [cx+r*Math.cos(rad),cy+r*Math.sin(rad)];}
+    var p1=pt(a1),p2=pt(a2),large=(a2-a1)>180?1:0;
+    return "<path d='M"+cx+","+cy+" L"+p1[0].toFixed(1)+","+p1[1].toFixed(1)+" A"+r+","+r+" 0 "+large+" 1 "+p2[0].toFixed(1)+","+p2[1].toFixed(1)+" Z' fill='"+fill+"' stroke='#fff' stroke-width='1.5'/>";
+  }
+  function field(id,deg3,deg2,title){
+    var el=document.getElementById(id); if(!el) return;
+    var c3="#3b6fb6",c2="#b9d3f0",cs="#b5b5b5",s="";
+    var h=deg3/2;
+    s+="<circle cx='110' cy='110' r='90' fill='"+cs+"'/>";
+    s+=sector(110,110,90,h,h+deg2,c2);
+    s+=sector(110,110,90,360-h-deg2,360-h,c2);
+    s+=sector(110,110,90,-h,h,c3);
+    s+="<circle cx='110' cy='110' r='9' fill='#333'/><circle cx='105' cy='105' r='2.5' fill='#fff'/><circle cx='115' cy='105' r='2.5' fill='#fff'/>";
+    s+="<text x='110' y='45' text-anchor='middle' font-size='14' fill='#fff' font-weight='700'>"+deg3+"°</text>";
+    var a=(h+deg2/2-90)*Math.PI/180;
+    s+="<text x='"+(110+60*Math.cos(a)).toFixed(0)+"' y='"+(115+60*Math.sin(a)).toFixed(0)+"' text-anchor='middle' font-size='13'>"+deg2+"°</text>";
+    s+="<text x='"+(110-60*Math.cos(a)).toFixed(0)+"' y='"+(115+60*Math.sin(a)).toFixed(0)+"' text-anchor='middle' font-size='13'>"+deg2+"°</text>";
+    s+="<text x='110' y='222' text-anchor='middle' font-size='14' font-weight='700'>"+title+"</text>";
+    el.innerHTML=s;
+  }
+  field("gfMensch",120,40,"Mensch");
+  field("gfPferd",60,135,"Pferd");
+
+  /* ---------- Kurz-/Weitsichtigkeit ---------- */
+  function sight(id,retX,title,note){
+    var el=document.getElementById(id); if(!el) return;
+    var focus=180, s="";
+    s+="<ellipse cx='"+((40+retX)/2)+"' cy='60' rx='"+((retX-40)/2)+"' ry='48' fill='#e6f1fb' stroke='#5b7fa6' stroke-width='2'/>";
+    s+="<ellipse cx='62' cy='60' rx='8' ry='30' fill='#cfe3f7' stroke='#5b7fa6'/>";
+    s+="<line x1='"+retX+"' y1='12' x2='"+retX+"' y2='108' stroke='#d4a017' stroke-width='3'/>";
+    [30,60,90].forEach(function(y){
+      s+="<line x1='0' y1='"+y+"' x2='62' y2='"+y+"' stroke='#d62828' stroke-width='1.6'/>";
+      // vom Linsenpunkt zum Brennpunkt, dann weiter bis Netzhaut
+      var ex=Math.max(retX,focus), ey=60+(y-60)*(1-(ex-62)/(focus-62));
+      if(retX<focus){ ex=retX; ey=60+(y-60)*(1-(retX-62)/(focus-62)); }
+      s+="<line x1='62' y1='"+y+"' x2='"+ex.toFixed(1)+"' y2='"+ey.toFixed(1)+"' stroke='#d62828' stroke-width='1.6'/>";
+      if(retX<focus) s+="<line x1='"+ex.toFixed(1)+"' y1='"+ey.toFixed(1)+"' x2='"+focus+"' y2='60' stroke='#d62828' stroke-width='1.2' stroke-dasharray='3 3'/>";
+    });
+    s+="<circle cx='"+focus+"' cy='60' r='3.5' fill='#111'/>";
+    s+="<text x='0' y='132' font-size='13' font-weight='700'>"+title+"</text><text x='0' y='149' font-size='11.5' fill='#444'>"+note+"</text>";
+    el.innerHTML=s;
+  }
+  sight("svNormal",180,"normalsichtig","Treffpunkt auf der Netzhaut");
+  sight("svKurz",215,"kurzsichtig","Treffpunkt vor der Netzhaut");
+  sight("svWeit",150,"weitsichtig","Treffpunkt hinter der Netzhaut");
+
+  /* ---------- Doppler ---------- */
+  var dp=document.getElementById("doppler");
+  if(dp){
+    var s="";
+    for(var i=1;i<=5;i++){ var r=i*22, cx=250-i*14; s+="<circle cx='"+cx+"' cy='130' r='"+r+"' fill='none' stroke='#0e7490' stroke-width='2'/>"; }
+    s+="<rect x='236' y='121' width='28' height='18' rx='4' fill='#d62828'/><text x='250' y='114' text-anchor='middle' font-size='12'>Quelle →</text>";
+    s+="<text x='414' y='18' text-anchor='end' font-size='12'>vorne: Wellen gestaucht</text><text x='414' y='33' text-anchor='end' font-size='12'>(kürzere Wellenlänge)</text>";
+    s+="<text x='6' y='18' font-size='12'>hinten: Wellen gestreckt</text><text x='6' y='33' font-size='12'>(längere Wellenlänge)</text>";
+    dp.innerHTML=s;
+  }
+
+  /* ---------- Schallarten (Wellenbilder) ---------- */
+  function wave(id,fn,title){
+    var el=document.getElementById(id); if(!el) return;
+    var d="M0,"+(50-fn(0)*38).toFixed(1);
+    for(var x=1;x<=200;x++){ d+=" L"+x+","+(50-fn(x)*38).toFixed(1); }
+    el.innerHTML="<rect x='0' y='0' width='200' height='100' fill='#0f3d2e' rx='6'/><line x1='0' y1='50' x2='200' y2='50' stroke='#3a6b58'/><path d='"+d+"' fill='none' stroke='#fff' stroke-width='2'/><text x='100' y='122' text-anchor='middle' font-size='14' font-weight='700'>"+title+"</text>";
+  }
+  var seed=7; function rnd(){seed=(seed*16807)%2147483647; return seed/2147483647;}
+  var noise=[]; for(var k=0;k<=200;k++) noise.push(rnd()*2-1);
+  wave("wTon",function(x){return Math.sin(x/200*2*Math.PI*4)},"Ton");
+  wave("wKlang",function(x){var t=x/200*2*Math.PI*3;return (Math.sin(t)+0.5*Math.sin(2*t+1)+0.3*Math.sin(3*t))/1.5},"Klang");
+  wave("wGer",function(x){return noise[x]*0.8},"Geräusch");
+  wave("wKnall",function(x){return x<20?0:Math.exp(-(x-20)/25)*Math.sin((x-20)/3)},"Knall");
+
+  /* ---------- Farbmischung ---------- */
+  document.querySelectorAll("[data-mix]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var c=document.querySelector(".mix ."+b.dataset.mix); c.classList.toggle("off"); b.classList.toggle("on",!c.classList.contains("off"));
+    });
+  });
+})();
+
+</script>
+</body>
+</html>
